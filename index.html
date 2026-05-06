@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koopa's Kitchen — A Recipe Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Overcooked-inspired palette */
+  --cream: #FFE9C7;
+  --cream-dark: #F8D89A;
+  --paper: #FFF8E7;
+  --paper-shadow: #E8C97D;
+
+  --tomato: #E63946;
+  --tomato-dark: #B82834;
+  --mustard: #F4A24C;
+  --mustard-dark: #D4862C;
+  --broccoli: #7BB661;
+  --broccoli-dark: #558D3C;
+  --blueberry: #4A9FB8;
+  --blueberry-dark: #2D7B94;
+  --grape: #9C6BAE;
+
+  --wood: #8B5A2B;
+  --wood-dark: #6B4423;
+  --ink: #3D2814;
+  --ink-soft: #6B4F35;
+  --ink-faint: #A38B6F;
+
+  --shadow-color: #6B4423;
+  --hard-shadow: 5px 5px 0 var(--shadow-color);
+  --hard-shadow-sm: 3px 3px 0 var(--shadow-color);
+  --hard-shadow-lg: 7px 7px 0 var(--shadow-color);
+
+  --display: "Lilita One", "Impact", sans-serif;
+  --body: "Fredoka", -apple-system, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(139, 90, 43, 0.06) 2px, transparent 2px),
+    radial-gradient(circle at 40px 40px, rgba(139, 90, 43, 0.04) 1.5px, transparent 1.5px);
+  background-size: 60px 60px, 60px 60px;
+  background-position: 0 0, 30px 30px;
+}
+
+::selection { background: var(--tomato); color: white; }
+
+/* === HEADER === */
+.masthead {
+  position: relative;
+  padding: 40px 28px 32px;
+  background:
+    linear-gradient(180deg, #FFB347 0%, #FF8C42 100%);
+  border-bottom: 6px solid var(--ink);
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Decorative checkered border at bottom */
+.masthead::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg,
+      var(--tomato) 0, var(--tomato) 28px,
+      var(--paper) 28px, var(--paper) 56px);
+  border-top: 4px solid var(--ink);
+}
+
+/* Subtle dot decoration */
+.masthead::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.15) 30px, transparent 31px),
+    radial-gradient(circle at 15% 60%, rgba(255, 255, 255, 0.1) 40px, transparent 41px),
+    radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.12) 20px, transparent 21px);
+  pointer-events: none;
+}
+
+.masthead-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: end;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-block { display: flex; flex-direction: column; gap: 8px; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ink);
+  color: var(--mustard);
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  align-self: flex-start;
+  box-shadow: var(--hard-shadow-sm);
+}
+
+.title {
+  font-family: var(--display);
+  font-size: clamp(54px, 8vw, 100px);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  text-shadow:
+    -2px -2px 0 var(--ink),
+    2px -2px 0 var(--ink),
+    -2px 2px 0 var(--ink),
+    2px 2px 0 var(--ink),
+    6px 6px 0 var(--tomato-dark);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  font-size: 48px;
+  box-shadow: var(--hard-shadow);
+  transform: rotate(-5deg);
+  text-shadow: none;
+}
+
+.title-icon svg { width: 68px; height: 68px; display: block; overflow: visible; }
+
+.subtitle {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+  margin-top: 16px;
+  max-width: 540px;
+  background: rgba(255, 248, 231, 0.85);
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 3px solid var(--ink);
+  box-shadow: var(--hard-shadow-sm);
+}
+
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+
+.btn {
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  padding: 10px 18px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 12px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  box-shadow: var(--hard-shadow-sm);
+  text-transform: uppercase;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow-color);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-color);
+}
+
+.btn-primary {
+  background: var(--tomato);
+  color: white;
+}
+
+.btn-primary:hover { background: var(--tomato-dark); }
+
+/* === STATS RAIL === */
+.stats-rail {
+  max-width: 1400px;
+  margin: 32px auto 0;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.stat {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+  box-shadow: var(--hard-shadow-sm);
+  text-align: center;
+}
+
+.stat-1 { background: #FFD89B; }
+.stat-2 { background: #B8E6D5; }
+.stat-3 { background: #FFCCBC; }
+.stat-4 { background: var(--mustard); }
+.stat-5 { background: #FFB3BA; }
+.stat-6 { background: #C5D8E8; }
+
+.stat-icon { font-size: 24px; line-height: 1; margin-bottom: 4px; }
+
+.stat-value {
+  font-family: var(--display);
+  font-size: 36px;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+/* === CONTROLS === */
+.controls {
+  max-width: 1400px;
+  margin: 28px auto 0;
+  padding: 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.tab-row {
+  display: flex;
+  gap: 12px;
+}
+
+.tab {
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  padding: 12px 22px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 14px 14px 0 0;
+  position: relative;
+  transition: transform 0.1s, background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  border-bottom: none;
+  box-shadow: 4px 0 0 var(--shadow-color);
+  margin-bottom: -3px;
+}
+
+.tab:hover { background: var(--cream-dark); }
+
+.tab.active {
+  background: var(--tomato);
+  color: white;
+  transform: translateY(-2px);
+  z-index: 2;
+}
+
+.tab-icon { font-size: 22px; line-height: 1; }
+
+.tab-count {
+  font-family: var(--display);
+  font-size: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+
+.tab.active .tab-count { background: var(--paper); color: var(--tomato); }
+
+.filter-bar {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 0 14px 14px 14px;
+  padding: 16px;
+  box-shadow: var(--hard-shadow-sm);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search-wrap {
+  flex: 1;
+  min-width: 220px;
+  max-width: 340px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  padding: 9px 14px 9px 40px;
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+
+.search-input:focus { outline: none; background: white; }
+.search-input::placeholder { color: var(--ink-faint); }
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 14px;
+}
+
+.pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.pill {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 8px 14px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 999px;
+  transition: transform 0.1s;
+  text-transform: uppercase;
+}
+
+.pill:hover { transform: translate(-1px, -1px); }
+
+.pill.active {
+  background: var(--mustard);
+  color: var(--ink);
+}
+
+.pill[data-value="Great"].active { background: var(--broccoli); color: white; }
+.pill[data-value="Good"].active { background: var(--mustard); color: var(--ink); }
+.pill[data-value="cooked"].active { background: var(--broccoli); color: white; }
+.pill[data-value="totry"].active { background: var(--blueberry); color: white; }
+
+.sort-select {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 8px 36px 8px 14px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+  appearance: none;
+  text-transform: uppercase;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%233D2814' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+/* === GRID === */
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 28px 96px;
+  position: relative;
+  z-index: 2;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--hard-shadow);
+}
+
+.card:hover {
+  transform: translate(-2px, -2px) rotate(-0.5deg);
+  box-shadow: 7px 7px 0 var(--shadow-color);
+}
+
+.card:nth-child(2n):hover { transform: translate(-2px, -2px) rotate(0.5deg); }
+
+/* === STARS BADGE === */
+.card-stars {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  background: var(--ink);
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow-color);
+}
+
+.card-stars-empty {
+  background: rgba(255, 248, 231, 0.95);
+  color: var(--ink-faint);
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 5px 11px;
+  text-transform: uppercase;
+}
+
+.star {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+}
+
+.star svg { display: block; width: 100%; height: 100%; }
+
+/* === THUMBNAILS === */
+.card-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--cream-dark);
+  overflow: hidden;
+  border-bottom: 3px solid var(--ink);
+}
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card-thumb img { transform: scale(1.05); }
+
+/* Placeholder design — Overcooked style */
+.card-thumb-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.card-thumb-placeholder.color-1 { background: linear-gradient(135deg, #FFB347 0%, #FF8C42 100%); }
+.card-thumb-placeholder.color-2 { background: linear-gradient(135deg, #4A9FB8 0%, #2D7B94 100%); }
+.card-thumb-placeholder.color-3 { background: linear-gradient(135deg, #7BB661 0%, #558D3C 100%); }
+.card-thumb-placeholder.color-4 { background: linear-gradient(135deg, #F4A24C 0%, #D4862C 100%); }
+.card-thumb-placeholder.color-5 { background: linear-gradient(135deg, #E63946 0%, #B82834 100%); }
+.card-thumb-placeholder.color-6 { background: linear-gradient(135deg, #9C6BAE 0%, #6B4584 100%); }
+
+.card-thumb-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 18px 18px, rgba(255,255,255,0.18) 2px, transparent 2.5px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+
+.placeholder-content {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.placeholder-emoji {
+  font-size: 56px;
+  line-height: 1;
+  filter: drop-shadow(3px 3px 0 rgba(61, 40, 20, 0.3));
+}
+
+.placeholder-letter {
+  font-family: var(--display);
+  font-size: 28px;
+  line-height: 1;
+  color: white;
+  letter-spacing: 0.02em;
+  text-shadow: -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink), 2px 2px 0 var(--ink);
+}
+
+/* Card body */
+.card-body {
+  padding: 18px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.card-name {
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meta-chip {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 11px;
+  padding: 4px 10px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meta-chip.cooked { background: var(--broccoli); color: white; }
+.meta-chip.totry { background: var(--blueberry); color: white; }
+.meta-chip.again-yes { background: var(--broccoli); color: white; }
+.meta-chip.again-no { background: var(--tomato); color: white; }
+.meta-chip.again-maybe { background: var(--mustard); color: var(--ink); }
+.meta-chip.difficulty { background: var(--cream-dark); }
+.meta-chip.time { background: var(--paper); }
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+}
+
+.tag {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 11px;
+  padding: 3px 9px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.card-notes {
+  font-family: var(--body);
+  font-weight: 500;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  background: var(--cream);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px dashed rgba(61, 40, 20, 0.2);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.empty-state h3 {
+  font-family: var(--display);
+  font-size: 36px;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+
+.empty-state p {
+  font-family: var(--body);
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.empty-emoji { font-size: 64px; margin-bottom: 16px; }
+
+/* === MODAL === */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(61, 40, 20, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  width: 100%;
+  max-width: 720px;
+  position: relative;
+  margin: auto 0;
+  border-radius: 20px;
+  box-shadow: var(--hard-shadow-lg);
+  overflow: hidden;
+}
+
+.modal-padded { padding: 36px 40px 32px; }
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.1s;
+  z-index: 5;
+  box-shadow: var(--hard-shadow-sm);
+}
+
+.modal-close:hover { background: var(--tomato); color: white; }
+
+.modal-close:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow-color);
+}
+
+/* Detail hero */
+.detail-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--cream-dark);
+  border-bottom: 4px solid var(--ink);
+}
+
+.detail-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-hero-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-hero-placeholder .placeholder-emoji { font-size: 96px; }
+.detail-hero-placeholder .placeholder-letter { font-size: 44px; }
+
+.modal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mustard);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  border: 2px solid var(--ink);
+}
+
+.modal-title {
+  font-family: var(--display);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.modal-stars-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.modal-stars {
+  display: flex;
+  gap: 3px;
+  background: var(--ink);
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+}
+
+.modal-stars .star { width: 18px; height: 18px; }
+
+.modal-stars-label {
+  font-family: var(--display);
+  font-size: 16px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  margin-bottom: 8px;
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field-full { grid-column: 1 / -1; }
+
+.field-label {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.field-input,
+.field-select,
+.field-textarea {
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  padding: 10px 14px;
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 10px;
+  transition: background 0.15s;
+  width: 100%;
+}
+
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  outline: none;
+  background: white;
+}
+
+.field-textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+.field-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%233D2814' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.field-hint {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 3px dashed var(--cream-dark);
+  flex-wrap: wrap;
+}
+
+.modal-actions .btn-delete {
+  margin-right: auto;
+  background: var(--tomato);
+  color: white;
+}
+
+.modal-actions .btn-delete:hover { background: var(--tomato-dark); }
+
+/* Detail view */
+.detail-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 0;
+  margin-bottom: 24px;
+  border-top: 3px dashed var(--cream-dark);
+  border-bottom: 3px dashed var(--cream-dark);
+}
+
+.detail-meta-item {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-meta-label {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.detail-meta-value {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.detail-section { margin-bottom: 24px; }
+
+.detail-section-title {
+  font-family: var(--display);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mustard);
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  box-shadow: var(--hard-shadow-sm);
+}
+
+.detail-text {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-line;
+  background: var(--cream);
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+}
+
+.detail-links { display: flex; flex-direction: column; gap: 8px; }
+
+.detail-link {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 10px 14px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.15s, transform 0.1s;
+  box-shadow: var(--hard-shadow-sm);
+}
+
+.detail-link:hover {
+  background: var(--mustard);
+  transform: translate(-1px, -1px);
+}
+
+.detail-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.detail-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 3px dashed var(--cream-dark);
+  flex-wrap: wrap;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(140px);
+  background: var(--ink);
+  border: 3px solid var(--ink);
+  color: var(--paper);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  z-index: 200;
+  transition: transform 0.3s ease;
+  box-shadow: var(--hard-shadow);
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+.import-textarea {
+  width: 100%;
+  min-height: 180px;
+  font-family: var(--mono, "SF Mono", Consolas, monospace);
+  font-size: 12px;
+  background: var(--bg-warm, #FFF8E7);
+  border: 3px solid var(--ink, #3D2814);
+  color: var(--ink, #3D2814);
+  padding: 12px 14px;
+  border-radius: 10px;
+  resize: vertical;
+  line-height: 1.4;
+}
+.backup-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  border-bottom: 3px solid var(--ink);
+}
+.backup-tab {
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  background: var(--cream, #FFE9C7);
+  border: 3px solid var(--ink);
+  border-bottom: none;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 10px 10px 0 0;
+  transition: background 0.15s;
+  margin-bottom: -3px;
+}
+.backup-tab:hover { background: var(--paper, #FFF8E7); }
+.backup-tab.active {
+  background: var(--mustard, #F4A24C);
+  color: var(--ink);
+}
+.backup-action-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--cream, #FFE9C7);
+  border: 2px dashed rgba(61, 40, 20, 0.25);
+  border-radius: 10px;
+}
+.backup-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.backup-radio input[type="radio"] {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--tomato, #E63946);
+  flex-shrink: 0;
+}
+.backup-radio strong { font-weight: 700; }
+.import-textarea:focus { outline: none; background: white; }
+.import-help {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.import-help code {
+  background: var(--cream, #FFE9C7);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--ink, #3D2814);
+  font-size: 12px;
+}
+
+.footer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 28px 40px;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  position: relative;
+  z-index: 2;
+}
+
+.footer-mark {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+
+
+/* === SYNC MODAL === */
+.sync-modal { max-width: 640px; }
+.sync-intro {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.sync-section {
+  margin-bottom: 22px;
+}
+.sync-section-title {
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--mustard);
+  color: var(--ink);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  box-shadow: var(--hard-shadow-sm);
+}
+.sync-section-title.add { background: var(--broccoli); color: white; }
+.sync-section-title.update { background: var(--blueberry); color: white; }
+.sync-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.sync-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sync-item:hover { background: var(--paper); }
+.sync-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--tomato);
+  flex-shrink: 0;
+}
+.sync-item-thumb {
+  width: 56px;
+  height: 32px;
+  border-radius: 5px;
+  background: var(--cream-dark);
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.sync-item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sync-item-info { flex: 1; min-width: 0; }
+.sync-item-name {
+  font-family: var(--display);
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sync-item-detail {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--ink-soft);
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sync-empty {
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-style: italic;
+  padding: 14px;
+  text-align: center;
+  background: var(--cream);
+  border: 2px dashed rgba(61, 40, 20, 0.2);
+  border-radius: 10px;
+}
+.sync-toggle-all {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  color: var(--blueberry-dark);
+  cursor: pointer;
+  margin-left: 12px;
+  text-decoration: underline;
+}
+.sync-toggle-all:hover { color: var(--tomato); }
+
+@media (max-width: 768px) {
+  .masthead { padding: 32px 18px 28px; }
+  .masthead-inner { grid-template-columns: 1fr; gap: 24px; }
+  .header-actions { align-items: flex-start; }
+  .title { font-size: 48px; }
+  .title-icon { width: 60px; height: 60px; font-size: 36px; }
+  .title-icon svg { width: 50px; height: 50px; }
+  .stats-rail { padding: 0 18px; gap: 10px; }
+  .stat-value { font-size: 28px; }
+  .controls { padding: 0 18px; }
+  main { padding: 24px 18px 80px; }
+  .grid { grid-template-columns: 1fr; gap: 18px; }
+  .modal-padded { padding: 28px 22px 24px; }
+  .modal-title { font-size: 32px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .filter-bar { padding: 12px; gap: 10px; }
+  .tab { font-size: 14px; padding: 10px 16px; }
+  .tab-icon { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand-block">
+      <span class="eyebrow">★ Vol. I · A Personal Archive ★</span>
+      <h1 class="title">
+        <span class="title-icon"><svg viewBox="0 0 80 80" width="68" height="68" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round" aria-label="Koopa the corgi chef">
+            <!-- Ears (back layer) - flanking the hat -->
+            <path d="M 14 32 L 9 12 L 24 24 Z" fill="#D4862C" stroke="#3D2814" stroke-width="2.5"/>
+            <path d="M 66 32 L 71 12 L 56 24 Z" fill="#D4862C" stroke="#3D2814" stroke-width="2.5"/>
+            <!-- Inner ears (pink) -->
+            <path d="M 16 28 L 13 16 L 21 24 Z" fill="#FFB3BA"/>
+            <path d="M 64 28 L 67 16 L 59 24 Z" fill="#FFB3BA"/>
+            <!-- Chef hat band -->
+            <rect x="23" y="22" width="34" height="6" fill="#FFF8E7" stroke="#3D2814" stroke-width="2.5" rx="1"/>
+            <!-- Chef hat (3-puff toque) -->
+            <path d="M 23 23 L 23 18 Q 19 17 19 12 Q 19 7 25 7 Q 27 3 33 5 Q 34 1 40 1 Q 46 1 47 5 Q 53 3 55 7 Q 61 7 61 12 Q 61 17 57 18 L 57 23 Z" fill="#FFF8E7" stroke="#3D2814" stroke-width="2.5"/>
+            <!-- Head -->
+            <ellipse cx="40" cy="48" rx="22" ry="18" fill="#F4A24C" stroke="#3D2814" stroke-width="2.5"/>
+            <!-- White facial blaze (forehead stripe) -->
+            <path d="M 40 33 Q 37 42 36 53 Q 40 56 44 53 Q 43 42 40 33 Z" fill="#FFF8E7"/>
+            <!-- White lower muzzle area -->
+            <ellipse cx="40" cy="55" rx="11" ry="7" fill="#FFF8E7"/>
+            <!-- Eyes -->
+            <circle cx="31" cy="46" r="3.5" fill="#3D2814"/>
+            <circle cx="49" cy="46" r="3.5" fill="#3D2814"/>
+            <!-- Eye highlights (sparkle) -->
+            <circle cx="32.2" cy="44.8" r="1.3" fill="white"/>
+            <circle cx="50.2" cy="44.8" r="1.3" fill="white"/>
+            <!-- Cheek blush -->
+            <ellipse cx="25" cy="53" rx="3" ry="2" fill="#E63946" opacity="0.35"/>
+            <ellipse cx="55" cy="53" rx="3" ry="2" fill="#E63946" opacity="0.35"/>
+            <!-- Nose -->
+            <ellipse cx="40" cy="51" rx="2.5" ry="2" fill="#3D2814"/>
+            <!-- Mouth -->
+            <path d="M 40 53 L 40 56" stroke="#3D2814" stroke-width="1.8" fill="none"/>
+            <path d="M 40 56 Q 37 58 34.5 56.5" stroke="#3D2814" stroke-width="1.8" fill="none"/>
+            <path d="M 40 56 Q 43 58 45.5 56.5" stroke="#3D2814" stroke-width="1.8" fill="none"/>
+            <!-- Tongue (cute blep) -->
+            <ellipse cx="40" cy="58.5" rx="2.2" ry="1.6" fill="#E63946" stroke="#3D2814" stroke-width="1.3"/>
+          </svg></span>
+        Koopa's Kitchen
+      </h1>
+      <p class="subtitle">A running scoreboard of dishes pursued and cocktails poured. Three stars means it's a keeper. Less than three? Try again, chef.</p>
+    </div>
+    <div class="header-actions">
+      <div class="btn-row">
+        <button class="btn" id="btn-export" title="Download a backup">
+          <span>⬇</span> Export
+        </button>
+        <button class="btn" id="btn-import" title="Restore from a backup (paste JSON)">
+          <span>⬆</span> Import
+        </button>
+        <button class="btn" id="btn-sync" title="Pull in new and updated recipes from the built-in seed">
+          <span>🔄</span> Sync
+        </button>
+        <button class="btn btn-primary" id="btn-add">
+          <span>＋</span> New Recipe
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="stats-rail" id="stats-rail"></section>
+
+<section class="controls">
+  <div class="tab-row">
+    <button class="tab active" data-tab="dish">
+      <span class="tab-icon">🍳</span>
+      Dishes
+      <span class="tab-count" id="count-dish">0</span>
+    </button>
+    <button class="tab" data-tab="cocktail">
+      <span class="tab-icon">🍸</span>
+      Cocktails
+      <span class="tab-count" id="count-cocktail">0</span>
+    </button>
+  </div>
+
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="search" placeholder="Search recipes...">
+    </div>
+
+    <div class="pill-group">
+      <button class="pill active" data-filter="status" data-value="all">All</button>
+      <button class="pill" data-filter="status" data-value="cooked">Cooked</button>
+      <button class="pill" data-filter="status" data-value="totry">To Try</button>
+    </div>
+
+    <div class="pill-group">
+      <button class="pill active" data-filter="rating" data-value="all">Any</button>
+      <button class="pill" data-filter="rating" data-value="Great">★★★</button>
+      <button class="pill" data-filter="rating" data-value="Good">★★</button>
+    </div>
+
+    <select class="sort-select" id="sort">
+      <option value="updated">Recent</option>
+      <option value="name">A → Z</option>
+      <option value="rating">Top Rated</option>
+      <option value="date">Newest</option>
+    </select>
+  </div>
+</section>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="footer">
+  <div class="footer-mark">— keep cooking, chef —</div>
+  <div id="footer-stats"></div>
+</footer>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <div class="modal-padded">
+      <button class="modal-close" id="edit-close">✕</button>
+      <div class="modal-eyebrow" id="edit-eyebrow">★ New Recipe ★</div>
+      <h2 class="modal-title" id="edit-title">Add a Recipe</h2>
+
+      <form id="edit-form">
+        <div class="form-grid">
+          <div class="field field-full">
+            <label class="field-label">Name</label>
+            <input type="text" class="field-input" name="name" required>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Type</label>
+            <select class="field-select" name="type">
+              <option value="dish">🍳 Dish</option>
+              <option value="cocktail">🍸 Cocktail</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Date Cooked</label>
+            <input type="date" class="field-input" name="date_cooked">
+          </div>
+
+          <div class="field">
+            <label class="field-label">Star Rating</label>
+            <select class="field-select" name="rating">
+              <option value="">— Untested —</option>
+              <option value="Great">★★★ Great</option>
+              <option value="Good">★★ Good</option>
+              <option value="Bad">★ Bad</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Make Again?</label>
+            <select class="field-select" name="make_again">
+              <option value="">—</option>
+              <option value="YES">✓ Yes</option>
+              <option value="MAYBE">~ Maybe</option>
+              <option value="NO">✗ No</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Difficulty</label>
+            <select class="field-select" name="difficulty">
+              <option value="">—</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Time</label>
+            <input type="text" class="field-input" name="time" placeholder="30 minutes, 1 day...">
+          </div>
+
+          <div class="field field-full">
+            <label class="field-label">Tags (comma separated)</label>
+            <input type="text" class="field-input" name="tags" placeholder="Japanese, Seafood, Bourbon...">
+          </div>
+
+          <div class="field field-full">
+            <label class="field-label">Recipe Link</label>
+            <input type="text" class="field-input" name="link_url" placeholder="https://...">
+            <div class="field-hint">YouTube videos auto-fetch a thumbnail.</div>
+          </div>
+
+          <div class="field field-full">
+            <label class="field-label">Thumbnail Override (optional)</label>
+            <input type="text" class="field-input" name="thumbnail_url" placeholder="Paste any image URL">
+          </div>
+
+          <div class="field field-full">
+            <label class="field-label">Components / Ingredients</label>
+            <textarea class="field-textarea" name="components" placeholder="One per line..."></textarea>
+          </div>
+
+          <div class="field field-full">
+            <label class="field-label">Instructions / Method</label>
+            <textarea class="field-textarea" name="instructions"></textarea>
+          </div>
+
+          <div class="field field-full">
+            <label class="field-label">Notes & Verdict</label>
+            <textarea class="field-textarea" name="notes" placeholder="What worked, what to fix next time..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-delete" id="btn-delete" style="display:none;">Delete</button>
+          <button type="button" class="btn" id="btn-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Recipe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Backup Modal (combined Import + Export) -->
+<div class="modal-overlay" id="import-modal">
+  <div class="modal">
+    <div class="modal-padded">
+      <button class="modal-close" id="import-close">✕</button>
+      <div class="modal-eyebrow">★ Backup & Restore ★</div>
+      <h2 class="modal-title" id="backup-title">Restore from text</h2>
+
+      <!-- Mode tabs -->
+      <div class="backup-tabs">
+        <button class="backup-tab active" data-mode="import">↑ Restore</button>
+        <button class="backup-tab" data-mode="export">↓ Export</button>
+      </div>
+
+      <!-- IMPORT view -->
+      <div id="backup-import-view">
+        <p class="import-help">
+          Paste your backup JSON below, choose how to apply it, then click the action button.
+        </p>
+        <textarea class="import-textarea" id="import-textarea" placeholder="Paste JSON here — it should start with [ and end with ]"></textarea>
+        <div class="backup-action-row">
+          <label class="backup-radio">
+            <input type="radio" name="import-mode" value="replace" checked>
+            <span><strong>Replace All</strong> — discard current recipes and load the backup</span>
+          </label>
+          <label class="backup-radio">
+            <input type="radio" name="import-mode" value="merge">
+            <span><strong>Merge In</strong> — keep current recipes, add only new ones from backup</span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btn-import-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="btn-import-load">Apply</button>
+        </div>
+      </div>
+
+      <!-- EXPORT view -->
+      <div id="backup-export-view" style="display: none;">
+        <p class="import-help">
+          Your backup as plain text — copy and save anywhere (a note, an email to yourself, a text file).
+          You can also <strong>download as a file</strong>.
+        </p>
+        <textarea class="import-textarea" id="export-textarea" readonly></textarea>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btn-export-download">⬇ Download File</button>
+          <button type="button" class="btn btn-primary" id="btn-export-copy">⎘ Copy to Clipboard</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Sync Modal -->
+<div class="modal-overlay" id="sync-modal">
+  <div class="modal sync-modal">
+    <div class="modal-padded">
+      <button class="modal-close" id="sync-close">✕</button>
+      <div class="modal-eyebrow">★ Sync from Seed ★</div>
+      <h2 class="modal-title">Pull in updates</h2>
+      <p class="sync-intro">
+        I'll add new recipes from the built-in seed and refresh outdated links.
+        <strong>Your ratings, notes, dates, and personal edits stay untouched.</strong>
+      </p>
+      <div id="sync-content"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btn-sync-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-sync-apply">Apply Selected</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal" id="detail-content"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+const SEED_RECIPES = [{"id": "d-0", "type": "dish", "name": "Soy Braised Duck Breast", "links": [{"label": "How to make Soy Braised Duck Breast by Shota Nakajima", "url": "https://www.youtube.com/results?search_query=How+to+make+Soy+Braised+Duck+Breast+by+Shota+Nakajima"}], "make_again": "", "rating": "", "difficulty": "Medium", "time": "30 minutes", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": []}, {"id": "d-1", "type": "dish", "name": "Scallops", "links": [{"label": "How to Make Scallops w/ Mei Lin of Nightshade in Los Angeles", "url": "https://www.youtube.com/results?search_query=How+to+Make+Scallops+w/+Mei+Lin+of+Nightshade+in+Los+Angeles"}], "make_again": "MAYBE", "rating": "Good", "difficulty": "Easy", "time": "", "components": "Scallops\nGinger\nJalepeno\nPickled Shallots\nSzechuan Peper Corn\nCoconut Milk\nCoconut Vinegar\nCilantro Oil", "date_cooked": "2023-11-23", "instructions": "", "notes": "Frying ginger did not work\nAdd another crispy element\nVinagrette did not mix\nUse established technique for cilantro oil", "tags": ["Seafood"]}, {"id": "d-2", "type": "dish", "name": "Corn", "links": [{"label": "Farmers Market Mexican: Esquites", "url": "https://www.youtube.com/results?search_query=Farmers+Market+Mexican:+Esquites"}, {"label": "Taco Tuesday: Mexican Street Corn and Scallops", "url": "https://www.youtube.com/results?search_query=Taco+Tuesday:+Mexican+Street+Corn+and+Scallops"}], "make_again": "MAYBE", "rating": "Good", "difficulty": "Medium", "time": "30 minutes", "components": "Frozen Corn\nGreen Chile (Jalepeno)\nCilantro\nGoat or Cojita Cheese\nChile powder\nTaquito", "date_cooked": "2023-11-23", "instructions": "", "notes": "Need to use fresh summer corn\nHard to say if it's better than Miso corn", "tags": ["Japanese"]}, {"id": "d-3", "type": "dish", "name": "Pineapple", "links": [{"label": "Marcus Wareing's Caramelised Pineapple Dessert! | MasterChef UK", "url": "https://www.youtube.com/results?search_query=Marcus+Wareing's+Caramelised+Pineapple+Dessert!+|+MasterChef+UK"}], "make_again": "NO", "rating": "Bad", "difficulty": "Medium", "time": "30 minutes", "components": "", "date_cooked": "", "instructions": "", "notes": "Need to use high quality pineapple\nToo sweet, not enough acidity\nTry another braised pineapple dish that is easier", "tags": []}, {"id": "d-4", "type": "dish", "name": "Cheddar 5 Ways - Japanese", "links": [{"label": "Cheddar Cheese 5 Ways in One Dish! (Shota Nakajima)", "url": "https://www.youtube.com/watch?v=UgIQart99LQ"}], "make_again": "YES", "rating": "Great", "difficulty": "Medium", "time": "180 minutes", "components": "Dashi (Cheese, Konbu, Tomato, Mushroom)\nManju (Tofu, Carrot, Mushroom, Pistachio, Cheese)\nCrisp (Cheese, Flour, Oil, Salt)", "date_cooked": "", "instructions": "", "notes": "Manju requires a few tablespoons of starch to thicken", "tags": ["Japanese", "Vegetarian"]}, {"id": "d-5", "type": "dish", "name": "Thai Curry", "links": [{"label": "Easy One Pot Thai Massaman Curry", "url": "https://www.youtube.com/results?search_query=Easy+One+Pot+Thai+Massaman+Curry"}], "make_again": "MAYBE", "rating": "Good", "difficulty": "Medium", "time": "", "components": "Cocounut Milk\nFish Sauce\nTamarind Paste\nSugar\nStar Anise\nBlack / White Pepper\nShrimp Paste\nKaffir Lime", "date_cooked": "", "instructions": "", "notes": "Watch the salt and spice content\nGood for leftovers", "tags": ["Japanese", "Seafood", "Thai"]}, {"id": "d-6", "type": "dish", "name": "Caesar Salad", "links": [{"label": "Gordon Ramsay's Ultimate Caesar Salad", "url": "https://www.youtube.com/results?search_query=Gordon+Ramsay's+Ultimate+Caesar+Salad"}, {"label": "Breville Presents Caesar Dressing - Mind of a Chef Techniques with April Bloomfield", "url": "https://www.youtube.com/results?search_query=Breville+Presents+Caesar+Dressing+-+Mind+of+a+Chef+Techniques+with+April+Bloomfield"}, {"label": "https://www.foodandwine.com/recipes/creamy-caesar-salad-torn-croutons", "url": "https://www.foodandwine.com/recipes/creamy-caesar-salad-torn-croutons"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "Little Gem Hearts\nEggs\nNeutral Oil\nDijon Mustard\nAnchovy\nVinegar\nParmesean\nGarlic", "date_cooked": "2023-11-23", "instructions": "", "notes": "Dressing needs to water to thin out\nUse dressing for other foods besides salad", "tags": ["American", "Italian"]}, {"id": "d-7", "type": "dish", "name": "Focaccia", "links": [{"label": "https://www.bonappetit.com/recipe/easy-no-knead-focaccia", "url": "https://www.bonappetit.com/recipe/easy-no-knead-focaccia"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "1 Day", "components": "Sea Salt", "date_cooked": "2023-11-23", "instructions": "", "notes": "Give enough time to proof\nMake sure it's not too tough", "tags": ["Bread", "Italian"]}, {"id": "d-8", "type": "dish", "name": "Canele", "links": [{"label": "https://tasteofartisan.com/canele/", "url": "https://tasteofartisan.com/canele/"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "1 Day", "components": "", "date_cooked": "2023-11-23", "instructions": "", "notes": "550 for 15 mins for thicker crust\n375 for 50 mins for more cooked texture\nKeep sugar content low\nCan be reheated", "tags": ["French"]}, {"id": "d-9", "type": "dish", "name": "Chicken Supreme", "links": [{"label": "Gourmet Meals but the Budget Gets Higher! Which Would You Choose??", "url": "https://www.youtube.com/results?search_query=Gourmet+Meals+but+the+Budget+Gets+Higher!+Which+Would+You+Choose??"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Chicken"]}, {"id": "d-10", "type": "dish", "name": "White Chocolate Cheesecake", "links": [{"label": "Bryan Voltaggio Makes White Chocolate Dulce de Leche Cheesecake", "url": "https://www.youtube.com/results?search_query=Bryan+Voltaggio+Makes+White+Chocolate+Dulce+de+Leche+Cheesecake"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["American", "Dessert"]}, {"id": "d-11", "type": "dish", "name": "Biko", "links": [{"label": "Biko Recipe with Latik Sauce - Not to too sweet and super sticky", "url": "https://www.youtube.com/results?search_query=Biko+Recipe+with+Latik+Sauce+-+Not+to+too+sweet+and+super+sticky"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "", "date_cooked": "2024-01-20", "instructions": "", "notes": "Outer rice might be dry / undercooked\nBetter at room temperature to hold shape\nAdd salt to caramel to cut richness", "tags": ["Dessert", "Filipino"]}, {"id": "d-12", "type": "dish", "name": "Congee", "links": [], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Chinese"]}, {"id": "d-13", "type": "dish", "name": "Don Angie Lasagna", "links": [{"label": "How To Make Lasagna For Two from Don Angie", "url": "https://www.youtube.com/results?search_query=How+To+Make+Lasagna+For+Two+from+Don+Angie"}, {"label": "https://www.vice.com/en/article/evj8dm/rolled-beef-lasagna-recipeSubscribe", "url": "https://www.vice.com/en/article/evj8dm/rolled-beef-lasagna-recipeSubscribe"}], "make_again": "", "rating": "", "difficulty": "", "time": "2 Days", "components": "Bolognese (Carrots, Celery, Onion, Tomato Paste, Wine, Milk, Sausage, Beef, Star Anise, Tomatoes)\nBechamel (Flour, Butter, Shallots, Black Pepper, Thyme)\nPasta (Flour, Eggs)\nPomordoro (Tomatoes, Basil, Garlic)\nCheese (Mozzarella, Parmesean, Robiola)", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Beef", "Italian"]}, {"id": "d-14", "type": "dish", "name": "Meatball", "links": [{"label": "Chris Makes Meatballs | From the Home Kitchen | Bon Appétit", "url": "https://www.youtube.com/results?search_query=Chris+Makes+Meatballs+|+From+the+Home+Kitchen+|+Bon+Appétit"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "1 Day", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["American", "Beef"]}, {"id": "d-15", "type": "dish", "name": "Spicy Galbi Jim", "links": [{"label": "Authentic Korean Braised Beef Short Rbis, Spicy Galbi Jjim Recipe", "url": "https://www.youtube.com/results?search_query=Authentic+Korean+Braised+Beef+Short+Rbis,+Spicy+Galbi+Jjim+Recipe"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "1 Day", "components": "", "date_cooked": "2024-02-18", "instructions": "", "notes": "Use better quality short ribs (Need more meat)", "tags": ["Beef", "Korean"]}, {"id": "d-16", "type": "dish", "name": "Chili Sea Bream", "links": [{"label": "Simple and Delicious: Shallow-Fried Whole Sea bream Recipe for Dinner", "url": ""}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "1 Day", "components": "", "date_cooked": "2024-02-18", "instructions": "", "notes": "Try Grilling\nTurn down the heat so spices don't burn", "tags": ["Seafood"]}, {"id": "d-17", "type": "dish", "name": "Waffles", "links": [{"label": "https://www.spendwithpennies.com/fluffy-homemade-waffle-recipe/", "url": "https://www.spendwithpennies.com/fluffy-homemade-waffle-recipe/"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Bread"]}, {"id": "d-18", "type": "dish", "name": "Boneless Rib", "links": [], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": []}, {"id": "d-19", "type": "dish", "name": "Egg White Muffins", "links": [], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": []}, {"id": "d-20", "type": "dish", "name": "Pear / Asparagus / Cucumber Salad", "links": [], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Italian"]}, {"id": "d-21", "type": "dish", "name": "Porchetta", "links": [{"label": "The Ultimate Pork Roast: Classic vs. Sous Vide Porchetta (ChefSteps)", "url": "https://www.youtube.com/watch?v=Rr7hm-wyal4"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "2 Days", "components": "Pork Belly\nThyme\nGarlic\nSalt\nChili Flake\nOther Herbs", "date_cooked": "2024-04-27", "instructions": "Sous Vide for 24 hours\nRoast in Oven", "notes": "ChefSteps video presents two methods side-by-side:\n\n1. Ultimate Roast Porchetta — by master butcher Kevin Smith of Seattle's Beast & Cleaver. The traditional, ambitious version with many moving parts.\n2. Easy Sous Vide Porchetta — by ChefSteps' Chef Nicholas Gavin. Streamlined version using clever butchery + sous vide for convenience.\n\nFull recipes both behind ChefSteps Studio Pass.\n\nDescription note: \"No matter which one you choose, you're in for some epic roast pork sandwiches.\"", "tags": ["Pork"]}, {"id": "d-22", "type": "dish", "name": "Miso Biscuit", "links": [{"label": "Claire Saffitz Makes Miso Buttermilk Biscuits | Dessert Person", "url": "https://www.youtube.com/results?search_query=Claire+Saffitz+Makes+Miso+Buttermilk+Biscuits+|+Dessert+Person"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "1 Day", "components": "Buttermilk\nFlour\nBaking Powder\nBaking Soda\nMiso", "date_cooked": "2024-05-11", "instructions": "", "notes": "Monitor the oven so it doesn't burn\nUse new baking soda\nDon't overwork\nWatch the salt", "tags": ["American", "Bread", "Japanese"]}, {"id": "d-23", "type": "dish", "name": "Spoonbread", "links": [{"label": "Tiffany Derry Shares Her “Amazing Recipe” for Spoonbread | Top Chef 365", "url": "https://www.youtube.com/results?search_query=Tiffany+Derry+Shares+Her+“Amazing+Recipe”+for+Spoonbread+|+Top+Chef+365"}], "make_again": "MAYBE", "rating": "Good", "difficulty": "Easy", "time": "30 mins", "components": "Buttermilk\nFlour\nBaking Powder\nCorn\nSour Cream\nCheese\nButter", "date_cooked": "2024-05-26", "instructions": "", "notes": "Make sure your baking powder is not expired\nUse more cheese\nIt's basically corn bread\nIf it's bad, put it in waffle iron", "tags": ["American", "Bread"]}, {"id": "d-24", "type": "dish", "name": "Chuck Steak", "links": [{"label": "How to Cook a Cheap Chuck Steak That's Better Than a Ribeye", "url": "https://www.youtube.com/results?search_query=How+to+Cook+a+Cheap+Chuck+Steak+That's+Better+Than+a+Ribeye"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "1 Day", "components": "Chuck Steak\nOil", "date_cooked": "2024-05-26", "instructions": "", "notes": "Use chuck steak, don't try to substitute", "tags": ["Beef"]}, {"id": "d-25", "type": "dish", "name": "Cumin Lamb", "links": [{"label": "Xinjiang Cumin Lamb Stir Fry", "url": "https://www.youtube.com/results?search_query=Xinjiang+Cumin+Lamb+Stir+Fry"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "Lamb Leg", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Chinese"]}, {"id": "d-26", "type": "dish", "name": "Japanese Ragu", "links": [{"label": "Make This Japanese Version of Ragu Bolognese (Munchies / Chef Katsuya Fukushima)", "url": "https://www.youtube.com/watch?v=aDRIvTHUpW0"}], "make_again": "", "rating": "", "difficulty": "Hard", "time": "~3.5 hours (1 hr prep, 2 hr simmer)", "components": "Serves: 4 to 6\n\nHONDASHI\n3 tsp hondashi granules (+ 3 cups / 750ml water)\n\nTOMATO SAUCE\n1 (28oz / 794g) can whole peeled tomatoes, passed through a food mill\n1/4 cup (60ml) extra-virgin olive oil\n1 garlic clove, peeled and smashed\n1 tbsp kosher salt\n1 tsp honey\n\nRAGU\n1 lb (450g) flank steak, cubed\n1 lb (450g) skirt steak, cubed\n1 cup (140g) pancetta, diced\n1 cup (140g) SPAM, diced\n3 ribs celery, chopped\n1 carrot, peeled and chopped\n1 large yellow onion, chopped\n1 cup (250ml) extra-virgin olive oil\n1 cup (225g) kimchi, minced\nKosher salt and freshly ground black pepper, to taste\n1 bay leaf\n1 1/2 cups (375ml) red wine\n1/2 cup (125ml) mirin\n1/2 cup (125ml) sake\n1/4 cup (60ml) soy sauce\n3 cups (750ml) hondashi (from above)\n2 cups (500ml) tomato sauce (from above)\n\nTO SERVE\n1 lb (454g) fresh tagliatelle\nKosher salt, to taste\n2 cups (450g) ragu alla bolognese\n3 tbsp Hikiwari natto (plus more for serving)\nThinly sliced scallions, for garnish\nFreshly grated Parmesan cheese", "date_cooked": "", "instructions": "1. HONDASHI: Combine hondashi with 3 cups (750ml) water in a small saucepan over medium heat. Cook until granules dissolve. Set aside.\n\n2. TOMATO SAUCE: Heat oil and garlic in a medium saucepan over medium-low until garlic just begins to brown (~3 min). Add tomatoes, salt, honey. Cook until raw tomato flavor is gone and sauce reduces slightly (~25–30 min). Set aside.\n\n3. GRIND: Using a meat grinder with the largest die — grind the steaks; set aside. Without cleaning, pass SPAM and pancetta together (twice). Set aside. Without cleaning, pass celery, carrot, onion through.\n\n4. SOFRITO BASE: Heat oil in a large saucepan over medium-high. Add pancetta and SPAM, cook until fat renders (~4 min). Stir in vegetables and kimchi, cook until lightly golden (~12 min).\n\n5. SEAR MEAT: Push sofrito to outer edges. Add ground steak to center to lightly sear (3 min). Season generously with salt and pepper. Add bay leaf, then break meat up and mix with sofrito. Cook until juices render and reduce (~10 min).\n\n6. DEGLAZE: Stir in wine, mirin, sake, soy sauce. Cook until just evaporated (~12 min). Stir in hondashi and tomato sauce. Bring to a boil, then reduce to a simmer.\n\n7. SIMMER: Cook, stirring occasionally, until meat is very tender (1.5–2 hours). Add water if it gets too dry. Season to taste.\n\n8. SERVE: Heat ragu in a skillet over medium-low. Stir in natto, keep warm.\n\n9. PASTA: Boil generously salted water. Cook tagliatelle 1.5 min. Drain, toss with bolognese. Add pasta water if it tightens up. Plate, sprinkle scallions, shave Parmesan. More natto if you want it funky.", "notes": "Chef Katsuya Fukushima of Tonari (Washington DC) — wafu (Japanese-style) ragu alla bolognese. Tonari is the first Wafu Italian restaurant in DC.\n\nThe umami stack is the entire point: pancetta + SPAM + kimchi + hondashi + soy + mirin + sake + natto. Every classic bolognese building block has a Japanese fermented counterpart layered on top — the result is a deeper, funkier ragu with complex umami.\n\nKey technique: grind the meat yourself with the largest die. Pass SPAM/pancetta twice, vegetables once. Don't clean the grinder between passes — the cross-contamination is intentional.\n\nThe natto goes in at the end — mixed into the sauce when reheating, and offered for additional sprinkling at the table for those who want it funkier.\n\nRecipe pulled from Vice/Munchies recipe page (linked in video description).", "tags": ["Italian", "Japanese"]}, {"id": "d-27", "type": "dish", "name": "Char Siu McRib", "links": [{"label": "The Cantonese Char Siu McRib is Here", "url": "https://www.youtube.com/results?search_query=The+Cantonese+Char+Siu+McRib+is+Here"}, {"label": "https://www.vice.com/en/article/dy8abw/char-siu-mcrib-recipe", "url": "https://www.vice.com/en/article/dy8abw/char-siu-mcrib-recipe"}], "make_again": "YES", "rating": "Good", "difficulty": "Medium", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "Cook at 185 for 6 hours to break down tendons", "tags": ["Chinese", "Pork"]}, {"id": "d-28", "type": "dish", "name": "Hot Saltines", "links": [{"label": "Pantry Raid: Hot Saltine Hack Edition", "url": "https://www.youtube.com/results?search_query=Pantry+Raid:+Hot+Saltine+Hack+Edition"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": []}, {"id": "d-29", "type": "dish", "name": "Baba Ganoush", "links": [{"label": "https://www.youtube.com/watch?v=QXZ1ql-pvpc", "url": "https://www.youtube.com/watch?v=QXZ1ql-pvpc"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "30 mins", "components": "", "date_cooked": "2024-06-05", "instructions": "", "notes": "Cook the eggplant more than you think", "tags": ["Mediterranean", "Vegetarian"]}, {"id": "d-30", "type": "dish", "name": "Humus", "links": [{"label": "https://www.youtube.com/watch?v=mBKI_OMPy4A", "url": "https://www.youtube.com/watch?v=mBKI_OMPy4A"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "5 mins", "components": "", "date_cooked": "2024-06-05", "instructions": "", "notes": "Use good tahini\nYou want it smooth", "tags": ["Mediterranean", "Vegetarian"]}, {"id": "d-31", "type": "dish", "name": "Coconut Dessert", "links": [{"label": "Become an At-Home Pastry Chef With This Exquisite Pavlova Recipe | Top Chef Top Recipe | Bravo", "url": "https://www.youtube.com/results?search_query=Become+an+At-Home+Pastry+Chef+With+This+Exquisite+Pavlova+Recipe+|+Top+Chef+Top+Recipe+|+Bravo"}], "make_again": "MAYBE", "rating": "Good", "difficulty": "Hard", "time": "1 Day", "components": "", "date_cooked": "2024-06-05", "instructions": "", "notes": "Don't do the chocolate shell, too hard\nMeringues are very humidity dependent\nBetter to just make a coconut panna cotta", "tags": ["Dessert"]}, {"id": "d-32", "type": "dish", "name": "Bo Ssam", "links": [{"label": "https://mykoreankitchen.com/bo-ssam/", "url": "https://mykoreankitchen.com/bo-ssam/"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "1 Day", "components": "Pork Shoulder\nSalt\nSugar", "date_cooked": "2024-07-05", "instructions": "", "notes": "Roast longer than you think at 300 F", "tags": ["Korean", "Pork"]}, {"id": "d-33", "type": "dish", "name": "Asain Elotes", "links": [{"label": "Stephanie Izard Fuses Mexican & Asian Cuisine | Top Chef | The Dish With Kish (S21 E8) | Bravo", "url": "https://www.youtube.com/results?search_query=Stephanie+Izard+Fuses+Mexican+&+Asian+Cuisine+|+Top+Chef+|+The+Dish+With+Kish+(S21+E8)+|+Bravo"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "30 mins", "components": "Corn\nCoconut Milk Caramel with Fish Sauce and Sambal", "date_cooked": "2024-07-05", "instructions": "", "notes": "Use fresh corn", "tags": ["Mexican"]}, {"id": "d-34", "type": "dish", "name": "Bourbon Brisket", "links": [{"label": "Chef Ed Lee's Bourbon Brisket Recipe", "url": "https://www.youtube.com/results?search_query=Chef+Ed+Lee's+Bourbon+Brisket+Recipe"}, {"label": "https://www.mindofachef.com/blog/2015/10/04/chef-edward-lees-bourbon-braised-brisket-recipe", "url": "https://www.mindofachef.com/blog/2015/10/04/chef-edward-lees-bourbon-braised-brisket-recipe"}], "make_again": "MAYBE", "rating": "Good", "difficulty": "Medium", "time": "", "components": "Brisket\nOnion / Garlic / Carrot / Celery  Tomatoes\nStout\nBourbon\nSoy Sauce\nBalsamic Vinegar\nBrown Sugar\nBeef Stock\nGround Cinnamon for Glaze?  (Can use coffee)", "date_cooked": "2024-08-04", "instructions": "", "notes": "Really tender\nKinda boring, had it before", "tags": ["Beef", "Bourbon"]}, {"id": "d-35", "type": "dish", "name": "Coffee Coffee Cake", "links": [{"label": "Claire Saffitz Makes Coffee Coffee Cake | Dessert Person", "url": "https://www.youtube.com/watch?v=HE1RqKSa1z8"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "2 Hours", "components": "COFFEE RIBBON\n3 tbsp packed light brown sugar\n2 tsp ground cinnamon\n1 tbsp instant coffee granules\n\nCOFFEE CRUMB TOPPING\n1 1/4 cups (160g) all-purpose flour\n1/2 cup (100g) packed light brown sugar\n2 tsp instant coffee granules\n3/4 tsp ground cardamom\n1/4 tsp Diamond Crystal kosher salt\n1 stick (113g) unsalted butter, room temp, cut into pieces\n\nCAKE\n3 1/2 cups (455g) all-purpose flour\n2 1/2 tsp (10g) baking powder\n1 1/2 tsp (6g) Diamond Crystal kosher salt\n1/2 tsp baking soda\n2/3 cup (170g) sour cream\n1/2 cup (113g) strong brewed coffee\n1 tbsp instant coffee granules\n2 tsp vanilla extract\n12 tbsp (170g) unsalted butter, room temp\n1/4 cup (57g) neutral oil (vegetable/grapeseed)\n1 cup (200g) granulated sugar\n3/4 cup (150g) packed light brown sugar\n4 large eggs (200g), room temp\n\nEQUIPMENT: 13x9-inch pan (metal preferred), stand mixer", "date_cooked": "2024-08-04", "instructions": "", "notes": "Use good coffee\n\nClaire Saffitz / Dessert Person cookbook recipe. Coffee shows up in all three components — batter, ribbon, and crumb topping — with both brewed coffee and instant granules. The cardamom in the crumb topping is the surprise.\n\nVideo chapters: Prep pan/toppings (2:32), make batter (5:09), pour & bake (10:17), taste (13:12).", "tags": ["Dessert"]}, {"id": "d-36", "type": "dish", "name": "London Royale", "links": [{"label": "How to Upgrade a London Broil to an Amazing Steak Dinner", "url": "https://www.youtube.com/results?search_query=How+to+Upgrade+a+London+Broil+to+an+Amazing+Steak+Dinner"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Beef"]}, {"id": "d-38", "type": "dish", "name": "Sausage Ragu", "links": [{"label": "How a Master Italian Chef Makes Ragu | Made to Order | Bon Appétit", "url": "https://www.youtube.com/results?search_query=How+a+Master+Italian+Chef+Makes+Ragu+|+Made+to+Order+|+Bon+Appétit"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "Sausage\nOnion\nCelery\nShallot\nGarlic", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Italian"]}, {"id": "d-39", "type": "dish", "name": "Rice Cakes with Halumi", "links": [{"label": "How To Make Crispy Rice Cakes With Halloumi | From The Test Kitchen | Bon Appétit", "url": "https://www.youtube.com/results?search_query=How+To+Make+Crispy+Rice+Cakes+With+Halloumi+|+From+The+Test+Kitchen+|+Bon+Appétit"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Dessert"]}, {"id": "d-40", "type": "dish", "name": "Tres Leches", "links": [{"label": "Molly Yeh's Coconut-Lime Tres Leches Cake | Girl Meets Farm | Food Network", "url": "https://www.youtube.com/results?search_query=Molly+Yeh's+Coconut-Lime+Tres+Leches+Cake+|+Girl+Meets+Farm+|+Food+Network"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "Watch the sugar, use unsweetened coconut", "tags": ["American", "Dessert"]}, {"id": "d-41", "type": "dish", "name": "Sticky Rice", "links": [{"label": "Making Classic Chinese Stir Fried Sticky Rice", "url": "https://www.youtube.com/results?search_query=Making+Classic+Chinese+Stir+Fried+Sticky+Rice"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Chinese"]}, {"id": "d-42", "type": "dish", "name": "Azuki Beans", "links": [{"label": "Azuki Bean Paste from scratch | Easy Anko Recipe | Tsubu-an", "url": "https://www.youtube.com/results?search_query=Azuki+Bean+Paste+from+scratch+|+Easy+Anko+Recipe+|+Tsubu-an"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "Red beans\nSugar\nSalt", "date_cooked": "", "instructions": "", "notes": "Watch the sugar\nAdd Salt", "tags": ["Chinese"]}, {"id": "d-43", "type": "dish", "name": "Miso butter bruleed sweet potato", "links": [], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Japanese"]}, {"id": "d-44", "type": "dish", "name": "Chirashi Bowl", "links": [{"label": "https://www.youtube.com/shorts/P8WUrD6rojw", "url": "https://www.youtube.com/shorts/P8WUrD6rojw"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Japanese"]}, {"id": "d-45", "type": "dish", "name": "Protein Ice Cream", "links": [{"label": "https://youtube.com/shorts/FGc60r-SWAk?si=UNWReod4Pr9rCbvx", "url": "https://youtube.com/shorts/FGc60r-SWAk?si=UNWReod4Pr9rCbvx"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Dessert"]}, {"id": "d-46", "type": "dish", "name": "Mochi French Toast", "links": [{"label": "Make Fried Mochi French Toast With Lucas Sin", "url": "https://www.youtube.com/results?search_query=Make+Fried+Mochi+French+Toast+With+Lucas+Sin"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "Milk Bread\nIce Cream Mochi\nPeanut Butter\nPeanuts", "date_cooked": "", "instructions": "", "notes": "Don't burn the peanuts", "tags": ["Dessert", "Japanese"]}, {"id": "d-47", "type": "dish", "name": "Coconut Panna Cotta", "links": [{"label": "COCONUT PANNA COTTA", "url": "https://www.youtube.com/results?search_query=COCONUT+PANNA+COTTA"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Dessert"]}, {"id": "d-48", "type": "dish", "name": "Mission Chinese Wings", "links": [{"label": "https://sergetheconcierge.com/2015/12/wings-on-a-mission-chongqing-chicken-wings-from-danny-bowien-m", "url": "https://sergetheconcierge.com/2015/12/wings-on-a-mission-chongqing-chicken-wings-from-danny-bowien-mission-chinese-food-cookbook.html"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Chicken", "Chinese"]}, {"id": "d-49", "type": "dish", "name": "Tuna Dynamite", "links": [], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "Tuna Poke (Sesame, S/P)\nSaltine Butter\nPork Belly (Optional)\nLychee\nTobiko Mayo", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Dessert", "Filipino", "Pork", "Seafood"]}, {"id": "d-50", "type": "dish", "name": "Short Rib Croquette", "links": [], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Beef"]}, {"id": "d-51", "type": "dish", "name": "Pork Shoulder BBQ", "links": [{"label": "Ultimate Modernist BBQ Pork Shoulder", "url": "https://www.youtube.com/results?search_query=Ultimate+Modernist+BBQ+Pork+Shoulder"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["American", "Pork"]}, {"id": "d-52", "type": "dish", "name": "Miso Black Cod", "links": [], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "160 Sake\n160 Mirin\n200 Miso\n100 Sugar", "date_cooked": "", "instructions": "", "notes": "Good for dinner, can use salmon", "tags": ["Japanese", "Seafood"]}, {"id": "d-53", "type": "dish", "name": "Bakuteh", "links": [], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "Pouch\nBoil Ribs\nGarlic", "date_cooked": "", "instructions": "", "notes": "", "tags": []}, {"id": "d-54", "type": "dish", "name": "Crab Cake Rangoon", "links": [{"label": "Crab *CAKE* Rangoon 🦀 (by Michael Voltaggio 👨‍🍳)", "url": "https://www.youtube.com/results?search_query=Crab+*CAKE*+Rangoon+🦀+(by+Michael+Voltaggio+👨‍🍳)"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Dessert", "Seafood"]}, {"id": "d-55", "type": "dish", "name": "Chicharon", "links": [{"label": "How to Make CHICHARRONES at Home, so CRUNCHY, so EASY and So SIMPLE | Crispy Pork Belly", "url": "https://www.youtube.com/results?search_query=How+to+Make+CHICHARRONES+at+Home,+so+CRUNCHY,+so+EASY+and+So+SIMPLE+|+Crispy+Pork+Belly"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Filipino", "Pork"]}, {"id": "d-56", "type": "dish", "name": "Buttermilk Fried Chicken", "links": [{"label": "https://www.foodnetwork.com/recipes/fried-chicken-and-biscuit-sandwich-17943037", "url": "https://www.foodnetwork.com/recipes/fried-chicken-and-biscuit-sandwich-17943037"}], "make_again": "YES", "rating": "Great", "difficulty": "Medium", "time": "", "components": "Buttermilk\nEggs\nChicken\nFlour\nCornstartch", "date_cooked": "", "instructions": "", "notes": "Watch the salt on the crust", "tags": ["American", "Chicken"]}, {"id": "d-57", "type": "dish", "name": "Vietnamese Pork Chops", "links": [{"label": "https://www.youtube.com/shorts/tHSfB7KEWy0", "url": "https://www.youtube.com/shorts/tHSfB7KEWy0"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "Pork Chop\nLemongrass\nShallots\nGarlic\nFish Sauce", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Pork", "Vietnamese"]}, {"id": "d-58", "type": "dish", "name": "Shiroi Koibito", "links": [{"label": "Shiroi Koibito - Japanese 'White Lover' Langue de Chat & White Chocolate Biscuit", "url": "https://www.youtube.com/results?search_query=Shiroi+Koibito+-+Japanese+'White+Lover'+Langue+de+Chat+&+White+Chocolate+Biscuit"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "Langue de chat\nWhite Chocolate Ice Cream\nDark Chocolate Soil\nMarinated berries (with mint)\nPowdered sugar\nSalt", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Dessert", "Japanese"]}, {"id": "d-59", "type": "dish", "name": "Pho Ga", "links": [], "make_again": "YES", "rating": "Great", "difficulty": "Medium", "time": "", "components": "Chicken\nOnion\nGinger\nFennel\nBlack Pepper\nStar Anise\nCinnamon\nFish Sauce\nSugar", "date_cooked": "", "instructions": "", "notes": "Use Pressure Cooker\nLimes / Cilantro / Onion / Mint", "tags": ["Chicken", "Vietnamese"]}, {"id": "d-60", "type": "dish", "name": "Lemongrass Chicken (Gà Nướng Sả)", "links": [{"label": "The Best Lemongrass Chicken (Gà Nướng Sả) Recipe #chicken #easyrecipe #vietnamesefood", "url": "https://www.youtube.com/results?search_query=The+Best+Lemongrass+Chicken+(Gà+Nướng+Sả)+Recipe+#chicken+#easyrecipe+#vietnamesefood"}], "make_again": "YES", "rating": "Great", "difficulty": "Medium", "time": "", "components": "Chicken\nOnion\nGinger\nLemongrass\nMSG", "date_cooked": "", "instructions": "", "notes": "Great with Banh Mi", "tags": ["Chicken", "Vietnamese"]}, {"id": "d-61", "type": "dish", "name": "Beginner Tonkotsu Ramen", "links": [{"label": "Beginner Recipe for a Rich and Creamy Tonkotsu Ramen (Way of Ramen)", "url": "https://www.youtube.com/watch?v=2fBs5MNlK2s"}], "make_again": "", "rating": "", "difficulty": "Hard", "time": "~3 hours", "components": "SOUP\n2kg pork bones (add pork fatback for more creaminess)\n3.5L + 1L water\n1/4 cabbage\n8 garlic cloves\n1/2 onion\n\nTARE (seasoning base)\n150ml water\n125ml koikuchi (dark soy sauce)\n25ml ryorishu (cooking sake)\n15ml mirin\n1g hotate powder (dried scallop)\n9g MSG\n9g Hawaiian salt\n\nTOPPINGS (recipes linked separately in video description)\nChashu — Ramen_Lord's recipe\nMenma — Way of Ramen video\nNoodles — Mike's recipe doc", "date_cooked": "", "instructions": "", "notes": "Way of Ramen's pressure-cooker shortcut tonkotsu — Tony's framing is that \"it doesn't need to take all day.\" Tools called out: Instant Pot for the bones + immersion blender to emulsify the fat for that creamy white look.\n\nTare is inspired by Ramen Rotas; hotate (dried scallop) powder is the depth move.\n\nMethod needs to be filled in from the video — only ingredients are confirmed from the description.", "tags": ["Japanese"]}, {"id": "c-0", "type": "cocktail", "name": "Whiskey Sour", "links": [{"label": "10 Cocktails Every Beginner Can Make", "url": "https://www.youtube.com/results?search_query=10+Cocktails+Every+Beginner+Can+Make"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "Egg white\n2oz bourbon\n0.75oz lemon juice\n0.75 oz simple syrup", "date_cooked": "", "instructions": "", "notes": "Dry Shake", "tags": ["Bourbon", "Whiskey"]}, {"id": "c-1", "type": "cocktail", "name": "Daquiri", "links": [{"label": "10 Cocktails Every Beginner Can Make", "url": "https://www.youtube.com/results?search_query=10+Cocktails+Every+Beginner+Can+Make"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "2oz Rum\n0.75oz Lime Juice\n0.75oz Simple", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Rum"]}, {"id": "c-2", "type": "cocktail", "name": "Whiskey Smash", "links": [{"label": "7 bourbon whiskey cocktails with only 1 bottle!", "url": "https://www.youtube.com/results?search_query=7+bourbon+whiskey+cocktails+with+only+1+bottle!"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "Use fresh citrus\nMuddle the lemons", "tags": ["Whiskey"]}, {"id": "c-3", "type": "cocktail", "name": "New York Sour", "links": [{"label": "7 bourbon whiskey cocktails with only 1 bottle!", "url": "https://www.youtube.com/results?search_query=7+bourbon+whiskey+cocktails+with+only+1+bottle!"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "Use fresh citrus\nMuddle the lemons", "tags": []}, {"id": "c-4", "type": "cocktail", "name": "Basil Smash", "links": [{"label": "7 BEST GIN COCKTAILS (and How to Make Them with 10 Ingredients!) - VOL. 1", "url": ""}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "2oz Gin\nBasil\n0.75 lemon juice\n0.75 simple syurp\nIce and shake", "date_cooked": "", "instructions": "", "notes": "Use fresh citrus\nMuddle the lemons\nUse fresh herbs", "tags": ["Gin"]}, {"id": "c-5", "type": "cocktail", "name": "Tom Collins", "links": [{"label": "7 BEST GIN COCKTAILS (and How to Make Them with 10 Ingredients!) - VOL. 1", "url": ""}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "Use fresh citrus\nMuddle the lemons", "tags": []}, {"id": "c-6", "type": "cocktail", "name": "Eastside", "links": [{"label": "My 4 Favorite Gin Cocktails - These Will Turn Gin Haters Into Lovers ❤️", "url": "https://www.youtube.com/results?search_query=My+4+Favorite+Gin+Cocktails+-+These+Will+Turn+Gin+Haters+Into+Lovers+❤️"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "8-10 Mint\n2 Slices of Cucumber\n .75 oz Lime Juice\n.75 simple syrup\n2 oz Gin\n\nCan also use tequilla", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Gin", "Tequila"]}, {"id": "c-7", "type": "cocktail", "name": "Bourbon Renewal", "links": [{"label": "5x Favorite Bourbon Cocktails!", "url": "https://www.youtube.com/results?search_query=5x+Favorite+Bourbon+Cocktails!"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "1 Dash Bitters\n1 oz / 30 ml Lemon Juice\n0.5 oz / 15ml simple syrup\n0.5 oz / 15ml creme da cassis\n2 oz / 60 ml bourbon\nShake, server over big ice", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Bourbon"]}, {"id": "c-8", "type": "cocktail", "name": "Kentucky Buck", "links": [], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "0.5 oz ginger syrup\n0.5 oz simple syrup\n0.75 oz lemon juice\n2 oz bourbon\nStrawberries\nSoda water", "date_cooked": "", "instructions": "", "notes": "Works with different berries", "tags": ["Bourbon"]}, {"id": "c-9", "type": "cocktail", "name": "Planter's Punch", "links": [{"label": "BEST RUM COCKTAILS - volume 02", "url": "https://www.youtube.com/results?search_query=BEST+RUM+COCKTAILS+-+volume+02"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "1.0 oz lime juice\n0.75 oz sugar syrup\n2 oz dark rum\n2 dahses of bitters\nOrange Juice?", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Rum"]}, {"id": "c-10", "type": "cocktail", "name": "Queen Park Sizzle", "links": [{"label": "My all time Favorite Rum Cocktails", "url": "https://www.youtube.com/results?search_query=My+all+time+Favorite+Rum+Cocktails"}], "make_again": "YES", "rating": "Great", "difficulty": "Medium", "time": "", "components": "1.0 oz lime juice\n0.75 oz sugar syrup\n2 oz white rum\n2 dahses of bitters\n8-10 mint leaves", "date_cooked": "", "instructions": "", "notes": "Pain in the ass to make", "tags": ["Rum"]}, {"id": "c-11", "type": "cocktail", "name": "Gimlet", "links": [{"label": "The Best Gin Gimlet", "url": "https://www.youtube.com/results?search_query=The+Best+Gin+Gimlet"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "0.75 oz lime juice\n0.75 oz sugar syrup\n2 oz gin", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Gin"]}, {"id": "c-12", "type": "cocktail", "name": "White Lady", "links": [{"label": "Master The Classics: White Lady", "url": "https://www.youtube.com/results?search_query=Master+The+Classics:+White+Lady"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "0.5 oz lemon juice\n1.0 oz Cointreau\n1.5 oz gin\nEgg white", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Gin"]}, {"id": "c-13", "type": "cocktail", "name": "Gin Fizz", "links": [{"label": "Gin Fizz classic recipe", "url": "https://www.youtube.com/results?search_query=Gin+Fizz+classic+recipe"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "0.75 oz lemon juice\n0.75 oz syrup \n1.5 oz gin\nEgg white\nSoda Water", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Gin"]}, {"id": "c-14", "type": "cocktail", "name": "Floridoa", "links": [{"label": "10 Easy Cocktails To Make At Home", "url": "https://www.youtube.com/results?search_query=10+Easy+Cocktails+To+Make+At+Home"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "0.5 oz syrup \n0.75 oz lime juice\n2 oz gin\nRasberries\nShake and dump with crushed ice", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Gin"]}, {"id": "c-15", "type": "cocktail", "name": "Gin Sunrise", "links": [{"label": "Gin Sunrise - Easiest GIN Cocktails to Make at home | Bombay Sapphire Cocktail", "url": "https://www.youtube.com/results?search_query=Gin+Sunrise+-+Easiest+GIN+Cocktails+to+Make+at+home+|+Bombay+Sapphire+Cocktail"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "120-150 ml of Orange Juice\n2 oz gin\n1 tbsp of Grenadine", "date_cooked": "", "instructions": "Mix together in glass\nTop with Grenadine", "notes": "", "tags": ["Gin"]}, {"id": "c-16", "type": "cocktail", "name": "Silver Fizz", "links": [{"label": "https://www.youtube.com/shorts/agJNaIw-Ito", "url": "https://www.youtube.com/shorts/agJNaIw-Ito"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "2oz Gin\n0.75 lemon\n0.75 simple\negg white", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Gin"]}, {"id": "c-17", "type": "cocktail", "name": "Enzoni", "links": [{"label": "The ENZONI! The ultimate juicy patio crusher (2 ways)", "url": "https://www.youtube.com/results?search_query=The+ENZONI!+The+ultimate+juicy+patio+crusher+(2+ways)"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "5 Grapes Muddled\n1 oz Gin\n1 oz Campari\n0.75 Lemon Juice\n0.5 oz Simple Syrup\nDouble Strain\nServe in Big Cube", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Campari", "Gin"]}, {"id": "c-18", "type": "cocktail", "name": "Jungle Bird", "links": [{"label": "3 x Campari cocktails for people that HATE Campari", "url": "https://www.youtube.com/results?search_query=3+x+Campari+cocktails+for+people+that+HATE+Campari"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "1.5oz Rum (Jamaican)\n0.75oz Campari\n1.5oz Pineapple Juice\n0.5oz Simple Syrup\n0.5oz Lime Juice", "date_cooked": "", "instructions": "Garnish with CHerry", "notes": "", "tags": ["Campari", "Rum"]}, {"id": "c-19", "type": "cocktail", "name": "Peach Smash", "links": [{"label": "☀️🍹Is it SUMMER YET? Get a Jump Start and make these this weekend! (Fresh Summer Drinks)", "url": "https://www.youtube.com/results?search_query=☀️🍹Is+it+SUMMER+YET?+Get+a+Jump+Start+and+make+these+this+weekend!+(Fresh+Summer+Drinks)"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "2.0 oz of Bourbon\n.75 oz simple syrup\n4-5 mint leaves\n3 peach slices\n4 lemon wedges", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Bourbon"]}, {"id": "c-20", "type": "cocktail", "name": "Gimlet Highball", "links": [{"label": "The World of Japanese Cocktails", "url": "https://www.youtube.com/results?search_query=The+World+of+Japanese+Cocktails"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": []}, {"id": "c-21", "type": "cocktail", "name": "Old Fashioned", "links": [{"label": "How to Batch an Old-Fashioned | Cocktail Limelight", "url": "https://www.youtube.com/results?search_query=How+to+Batch+an+Old-Fashioned+|+Cocktail+Limelight"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "3 oz water (use good water)\n0.5 oz angostora bitters\n1.75 oz simple syrup\n20 oz bourbon", "date_cooked": "", "instructions": "", "notes": "Makes 10", "tags": ["Bourbon"]}, {"id": "c-22", "type": "cocktail", "name": "La Paloma", "links": [{"label": "My Favorite Tequila Cocktails", "url": "https://www.youtube.com/results?search_query=My+Favorite+Tequila+Cocktails"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "15ml syrup\n22.5ml lime juice\n60ml tequilla\nIce and Hard Shake\nServe in big glass\nSquirt first, then cocktail, top with Squirt\nGrapfruit Skin", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Mexican", "Tequila"]}, {"id": "c-23", "type": "cocktail", "name": "Siesta", "links": [{"label": "My Favorite Tequila Cocktails", "url": "https://www.youtube.com/results?search_query=My+Favorite+Tequila+Cocktails"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "2 Dashes Bitters\n15ml syrup\n15ml lime juice\n15ml grapefruit juice\n15ml Campari\n45ml tequilla\nIce and Hard Shake\nServe in coup glass, double strain", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Campari", "Tequila"]}, {"id": "c-24", "type": "cocktail", "name": "Original Margarita", "links": [{"label": "The Original Margarita Recipe", "url": "https://www.youtube.com/results?search_query=The+Original+Margarita+Recipe"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "30ml Cointreau\n30ml lime juice\n60ml Tequilla\nSalt rim glass", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Mexican", "Tequila"]}, {"id": "c-25", "type": "cocktail", "name": "Brown Derby", "links": [], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "30ml grapefruit\n60ml Bourbon\n22.5ml Honey Syrup\n\nUse lime and tequilla for red grasshopper", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Bourbon", "Tequila"]}, {"id": "c-26", "type": "cocktail", "name": "Tequilla SUnrise", "links": [{"label": "Tequila Sunrise: A Delicious Cocktail That Everyone's Talking About! | Recipes by Picture palate", "url": "https://www.youtube.com/results?search_query=Tequila+Sunrise:+A+Delicious+Cocktail+That+Everyone's+Talking+About!+|+Recipes+by+Picture+palate"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "2oz Tequilla\n4oz Orange Juice\nShake with Ice\nTop with 1/4 oz Grenadine (use back of spoon)", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Tequila"]}, {"id": "c-27", "type": "cocktail", "name": "Sundown", "links": [{"label": "5 Easy Cocktails with Minimal Ingredients!", "url": ""}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "2oz Gin\n0.75 Lemon Juice\n1 Tsp of Jam (Mulberry)\nEgg White\nDry and Wet Shake", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Gin"]}, {"id": "c-28", "type": "cocktail", "name": "Planter's Punch", "links": [{"label": "https://www.youtube.com/shorts/qsidHvu-WGw", "url": "https://www.youtube.com/shorts/qsidHvu-WGw"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": []}, {"id": "c-29", "type": "cocktail", "name": "Tamarind Whiskey Sour", "links": [{"label": "https://www.buddharuksa.com/blog/entry/thai-style-tamarind-whiskey-sour", "url": "https://www.buddharuksa.com/blog/entry/thai-style-tamarind-whiskey-sour"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Japanese", "Thai", "Whiskey"]}, {"id": "c-30", "type": "cocktail", "name": "Fitzgerald", "links": [], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "2oz Gin\n0.75 Lemon Juice\n0.75 Simple Syrup\n2 Dashes Angostura", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Gin"]}, {"id": "c-31", "type": "cocktail", "name": "I'm on Fire", "links": [{"label": "https://punchdrink.com/recipes/im-on-fire/", "url": "https://punchdrink.com/recipes/im-on-fire/"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "1oz Pineapple\n2 dashes hot sauce\n0.5oz lime\n0.75oz honey syrup\n2 oz mezcal", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Tequila"]}, {"id": "c-32", "type": "cocktail", "name": "Matador", "links": [{"label": "5 Easy Tequila Cocktails that Aren't The Margarita", "url": "https://www.youtube.com/results?search_query=5+Easy+Tequila+Cocktails+that+Aren't+The+Margarita"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "1.5 oz Tequilla\n.75 oz of Lime Juice\n2 oz pineapple", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Mexican", "Tequila"]}, {"id": "c-33", "type": "cocktail", "name": "Los Altos", "links": [], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "1.5 oz Tequilla\n0.5 oz Mezcal\n1.5 oz Pineapple\n0.5 oz Lime Juice\n0.5 oz Syrup\nCarbonated water", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Tequila"]}, {"id": "c-34", "type": "cocktail", "name": "Maple Bourbon Smash", "links": [{"label": "https://www.youtube.com/shorts/I_lJn-_OGdA", "url": "https://www.youtube.com/shorts/I_lJn-_OGdA"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "2oz bourbon\n1oz maple syrup\n3-4 mint leaves\n0.5oz lemon juice", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Bourbon"]}, {"id": "c-35", "type": "cocktail", "name": "Jasmine", "links": [{"label": "https://www.youtube.com/shorts/wqk3l7mzgxM", "url": "https://www.youtube.com/shorts/wqk3l7mzgxM"}], "make_again": "YES", "rating": "Great", "difficulty": "Easy", "time": "", "components": "0.75 lemon\n1.5 Gin\n0.25 Campari\n0.25 Cointreau", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Campari", "Gin"]}, {"id": "c-36", "type": "cocktail", "name": "Lions Tail", "links": [{"label": "https://www.youtube.com/shorts/7sVb9Loqe3A", "url": "https://www.youtube.com/shorts/7sVb9Loqe3A"}], "make_again": "YES", "rating": "Good", "difficulty": "Easy", "time": "", "components": "2 dashes angostura\n0.5oz simple\n0.75 lime\n0.5oz all spice\n1.5 oz bourbon", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Bourbon"]}, {"id": "c-37", "type": "cocktail", "name": "Pineapple Bourbon", "links": [{"label": "Pineapple Bourbon Lemonade | Bourbon Drinks | Booze On The Rocks", "url": "https://www.youtube.com/results?search_query=Pineapple+Bourbon+Lemonade+|+Bourbon+Drinks+|+Booze+On+The+Rocks"}], "make_again": "", "rating": "", "difficulty": "", "time": "", "components": "2 oz bourbon\n0.75 oz lemon juice\n3 oz pineapple jouice", "date_cooked": "", "instructions": "", "notes": "", "tags": ["Bourbon"]}, {"id": "d-62", "type": "dish", "name": "Fallow Mac and Cheese", "links": [{"label": "Heston Blumenthal's Mac & Cheese at Home (Fallow)", "url": "https://www.youtube.com/watch?v=KS4BJPINl5Q"}], "make_again": "", "rating": "", "difficulty": "Medium", "time": "1 Hour", "components": "500g macaroni\n600g white wine (reduced to ~60g)\n600g chicken stock (infused with thyme, rosemary, black peppercorns)\n100g gruyere\n100g sliced American cheese\n30g cornflour\n160g cream cheese\n5g Dijon mustard\n100g butter (browned)\n100g panko\n5 sage leaves + thyme", "date_cooked": "", "instructions": "1. Brown butter, infuse with sage/thyme, fold into panko (the pangrattato).\n2. Cook macaroni al dente, toss with oil.\n3. Steep stock with herbs + peppercorns; reduce wine to ~60g.\n4. Combine cheeses with cornflour, whisk into wine+stock until thick.\n5. Whisk Dijon + cream cheese into a slurry, return to sauce.\n6. Fold pasta + cubed gruyere through sauce, top with brown butter panko.\n7. Bake 180°C / 350°F for 15 minutes until golden.", "notes": "Béchamel-free technique from Heston Blumenthal at The Hinds Head, served at Fallow. Lighter and more complex than traditional mac — wine reduction + infused chicken stock + cornflour thickening replaces flour-and-butter roux.", "tags": ["American", "British", "Pasta"]}, {"id": "d-63", "type": "dish", "name": "Fallow Sticky Toffee Pudding", "links": [{"label": "Michelin Sticky Toffee Pudding at Home (Fallow)", "url": "https://www.youtube.com/watch?v=dNs2y12zgIg"}], "make_again": "", "rating": "", "difficulty": "Medium", "time": "1.5 Hours", "components": "SPONGE\n175g chopped dates\n100ml strong coffee (americano)\n100ml water\n1 tsp vanilla\n50g beef suet\nPinch of salt\n175g dark molasses sugar\n2 eggs\n175g self-raising flour\n1 rounded tsp bicarbonate of soda\n\nSAUCE\n250ml whipping cream\n80g dark muscovado\n10g soy sauce\n80g butter", "date_cooked": "", "instructions": "1. Soak 2/3 of the chopped dates in hot coffee+water+vanilla for 30 minutes; reserve the other 1/3.\n2. Strain date liquid into blender with suet, sugar, eggs; blitz smooth.\n3. Add soaked dates, blitz briefly to leave flecks.\n4. Fold in flour, bicarb, salt, and the reserved chopped dates.\n5. Pour into a parchment-lined loaf tin, bake at 170°C for ~55 minutes.\n6. Sauce: melt cream, muscovado, butter on medium heat until thickened. Off heat, stir in soy sauce.\n7. Cool sponge briefly, slice, warm at 140°C for 5 min before serving with clotted cream, ice cream, or custard.", "notes": "The Fallow technique uses beef suet for lift and moisture, and adds a small amount of soy sauce to the toffee sauce for depth — Michelin-style finish inspired by Tom Kerridge / Sarah Hayward at The Coach. The suet is the secret weapon: skips it and you get a denser, less absorbent crumb.", "tags": ["British", "Dessert"]}, {"id": "d-64", "type": "dish", "name": "Spaghetti alla Nerano", "links": [{"label": "Authentic Spaghetti alla Nerano (Vincenzo's Plate)", "url": "https://www.youtube.com/watch?v=EV2dHh8rpBg"}], "make_again": "", "rating": "", "difficulty": "Medium", "time": "45 minutes (or overnight)", "components": "300g spaghetti\n600g zucchini\n200g provolone (cold-grated)\n1 garlic clove\nPecorino Romano (to taste)\nFresh basil bunch\nExtra virgin olive oil\nSalt", "date_cooked": "", "instructions": "1. Slice zucchini into ~3mm rounds (not too thin).\n2. Grate provolone while cold, return to fridge to stay firm.\n3. Fry zucchini in batches at 150–160°C until golden. Drain on paper towel.\n4. While warm, layer zucchini with hand-torn basil; let infuse (overnight in fridge is traditional, room temp same day works).\n5. Boil spaghetti in well-salted water until al dente.\n6. In a large pan: EVOO + crushed garlic on medium-low for 30 sec, splash of water to prevent burning.\n7. Add zucchini + a ladle of pasta water to build the base.\n8. Toss in pasta, then off heat add cold-grated provolone + pecorino, emulsify with more pasta water until creamy.", "notes": "Vincenzo's Plate / Graziella's family recipe. The technique relies on three things: cold-grated provolone (won't clump), basil-infused fried zucchini (overnight rest is the traditional move), and aggressive pasta-water emulsion off the heat — no cream needed. Stanley Tucci's version is famous but this is the Italian-mum-approved variant.", "tags": ["Italian", "Pasta", "Vegetarian"]}, {"id": "d-65", "type": "dish", "name": "Ultimate Shrimp Toast", "links": [{"label": "How to Make the Ultimate Shrimp Toast (ChefSteps)", "url": "https://www.youtube.com/watch?v=eXpt20uDX0o"}], "make_again": "", "rating": "", "difficulty": "Medium", "time": "", "components": "Shrimp\nWater chestnuts\nShokupan (Japanese milk bread)\nSesame seeds\n\n(Full quantities not in video description — see ChefSteps recipe link or transcribe from video)", "date_cooked": "", "instructions": "", "notes": "ChefSteps / Chef Tim Chin's version — described as a fusion that combines Hong Kong shrimp mousse, Japanese shokupan milk bread, and the UK/Australia sesame seed coating.\n\nThree technique highlights from the video description:\n1. Dry-brine the shrimp for perfect texture\n2. Incorporate water chestnuts for added crunch\n3. Pan-fry/toast (not deep-fry) for crisp without greasiness\n\nVideo chapters: Season shrimp (0:58), make mousse (1:41), assemble (7:06), pan-fry (12:00), slice & serve (15:00).\n\nFull recipe lives behind ChefSteps Studio Pass subscription. Components and instructions need to be transcribed from the video or pulled from the ChefSteps recipe page.", "tags": ["Chinese", "Japanese", "Seafood"]}, {"id": "d-66", "type": "dish", "name": "Yang Chun Mian (Scallion Lard Noodle Soup)", "links": [{"label": "5 Minutes & 4 Ingredients Chinese Noodle Soup (Souped Up Recipes)", "url": "https://www.youtube.com/watch?v=9f5iUsFWqoo"}], "make_again": "", "rating": "", "difficulty": "Easy", "time": "5 minutes", "components": "For 2 servings:\n4 scallions\n2 servings thin wheat-based noodles (fresh ideal, dry works)\n3 tbsp light soy sauce (or to taste)\n1 tbsp lard or butter (for sautéing scallions)\n3 cups water (or stock for richer version)\n2 tsp lard or butter (1 tsp per serving, added at end)", "date_cooked": "", "instructions": "1. Cut scallions in half. Dice the green tops and reserve for garnish.\n\n2. Cut the bottom (white) parts into 2-inch pieces. Add to a wok with 1 tbsp pork lard. Fry over medium-low heat until golden and crispy.\n\n3. Add 3 tbsp soy sauce, pour in 3 cups water, bring to a boil. (Stock makes it better but isn't necessary — yang chun mian is meant to be simple.)\n\n4. Meanwhile, cook 2 servings of thin noodles in a separate pot until al dente — pick up a strand and bite-test. For very thin noodles, ~3.5 minutes for extra chewy/springy texture.\n\n5. Transfer cooked noodles to serving bowls. Sprinkle reserved diced scallion greens on top. Add 1 tsp of lard to each bowl.\n\n6. Skim the fried scallions out of the broth, then pour the hot broth over the noodles. The heat melts the lard, releasing the scallion-and-pork-fat aroma. Serve immediately.", "notes": "Mandy / Souped Up Recipes' faithful version of yang chun mian (阳春面) — a classic from the Jiangnan region, especially Suzhou and Shanghai. The name comes from yang chun bai xue (阳春白雪), a phrase meaning \"pure and elegant.\"\n\nOriginally humble street food for those who couldn't afford much: just noodles, broth, soy sauce, lard, and scallions. The technique is in the lard — frying scallions in it builds the broth's character, then a second hit of cold lard at the bottom of the bowl melts as the hot soup hits it for that final aromatic bloom.\n\nDescription note: stock can replace water for a richer version, but the dish is supposed to be simple.", "tags": ["Chinese", "Pasta"]}];
+
+const STORAGE_KEY = 'kevin_larder_v1';
+
+let state = {
+  recipes: [],
+  activeTab: 'dish',
+  filters: { status: 'all', rating: 'all' },
+  search: '',
+  sort: 'updated',
+  editingId: null
+};
+
+// Star SVG
+const STAR_FILLED = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l2.6 6.5 7 .5-5.4 4.5 1.8 6.8L12 17l-6 3.3 1.8-6.8L2.4 9l7-.5z" fill="#FFD93D" stroke="#3D2814" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+const STAR_EMPTY = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l2.6 6.5 7 .5-5.4 4.5 1.8 6.8L12 17l-6 3.3 1.8-6.8L2.4 9l7-.5z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+const RATING_STARS = { 'Great': 3, 'Good': 2, 'Bad': 1 };
+
+// Stylized food emoji rotation for placeholders
+const DISH_EMOJI = ['🍳', '🍜', '🥘', '🍲', '🥗', '🍱', '🍛', '🍣', '🥟', '🍤'];
+const COCKTAIL_EMOJI = ['🍸', '🍹', '🥃', '🍷', '🍶', '🍺'];
+
+function loadState() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      state.recipes = JSON.parse(stored);
+    } else {
+      state.recipes = SEED_RECIPES.map(r => ({ ...r, updated_at: r.date_cooked || '2024-01-01' }));
+      saveState();
+    }
+  } catch (e) { state.recipes = [...SEED_RECIPES]; }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.recipes)); }
+  catch (e) { showToast('Save failed — storage full?'); }
+}
+
+function uid() { return 'u-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7); }
+function todayISO() { return new Date().toISOString().slice(0, 10); }
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function isCooked(r) { return !!(r.date_cooked || r.rating); }
+
+function extractYouTubeId(url) {
+  if (!url) return null;
+  const patterns = [
+    /youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})/,
+    /youtu\.be\/([A-Za-z0-9_-]{11})/,
+    /youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/,
+    /youtube\.com\/embed\/([A-Za-z0-9_-]{11})/
+  ];
+  for (const p of patterns) {
+    const m = url.match(p);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+function getThumbnailUrl(recipe, size) {
+  if (recipe.thumbnail_url) return recipe.thumbnail_url;
+  for (const link of recipe.links || []) {
+    const ytId = extractYouTubeId(link.url);
+    if (ytId) {
+      const variant = size === 'detail' ? 'hqdefault' : 'mqdefault';
+      return `https://i.ytimg.com/vi/${ytId}/${variant}.jpg`;
+    }
+  }
+  return null;
+}
+
+function getInitial(name) { return (name || '?').trim().charAt(0).toUpperCase(); }
+
+function hashCode(str) {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) hash = ((hash << 5) - hash) + str.charCodeAt(i);
+  return Math.abs(hash);
+}
+
+function getPlaceholderColor(recipe) {
+  const colorIdx = (hashCode(recipe.id || recipe.name) % 6) + 1;
+  return `color-${colorIdx}`;
+}
+
+function getPlaceholderEmoji(recipe) {
+  const pool = recipe.type === 'cocktail' ? COCKTAIL_EMOJI : DISH_EMOJI;
+  const idx = hashCode(recipe.id || recipe.name) % pool.length;
+  return pool[idx];
+}
+
+function renderStars(rating) {
+  if (!rating || !RATING_STARS[rating]) return '';
+  const filled = RATING_STARS[rating];
+  let html = '';
+  for (let i = 0; i < 3; i++) {
+    html += `<span class="star">${i < filled ? STAR_FILLED : STAR_EMPTY}</span>`;
+  }
+  return html;
+}
+
+function getFilteredRecipes() {
+  let list = state.recipes.filter(r => r.type === state.activeTab);
+
+  if (state.filters.status === 'cooked') list = list.filter(isCooked);
+  if (state.filters.status === 'totry') list = list.filter(r => !isCooked(r));
+
+  if (state.filters.rating !== 'all') {
+    list = list.filter(r => r.rating === state.filters.rating);
+  }
+
+  if (state.search) {
+    const q = state.search.toLowerCase();
+    list = list.filter(r => {
+      const hay = [r.name, r.components, r.notes, r.instructions, (r.tags || []).join(' ')].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  const ratingRank = { 'Great': 3, 'Good': 2, 'Bad': 1, '': 0 };
+  switch (state.sort) {
+    case 'name': list.sort((a, b) => a.name.localeCompare(b.name)); break;
+    case 'rating': list.sort((a, b) => (ratingRank[b.rating] || 0) - (ratingRank[a.rating] || 0)); break;
+    case 'date': list.sort((a, b) => (b.date_cooked || '').localeCompare(a.date_cooked || '')); break;
+    default: list.sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || ''));
+  }
+
+  return list;
+}
+
+function render() {
+  renderStats();
+  renderTabCounts();
+  renderGrid();
+  renderFooterStats();
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === state.activeTab);
+  });
+  document.querySelectorAll('.pill').forEach(p => {
+    const filter = p.dataset.filter;
+    if (filter && state.filters[filter] !== undefined) {
+      p.classList.toggle('active', state.filters[filter] === p.dataset.value);
+    }
+  });
+}
+
+function renderStats() {
+  const all = state.recipes;
+  const stats = [
+    { label: 'In the Larder', value: all.length, icon: '📚', cls: 'stat-1' },
+    { label: 'Dishes', value: all.filter(r => r.type === 'dish').length, icon: '🍳', cls: 'stat-2' },
+    { label: 'Cocktails', value: all.filter(r => r.type === 'cocktail').length, icon: '🍸', cls: 'stat-3' },
+    { label: 'Cooked', value: all.filter(isCooked).length, icon: '✔️', cls: 'stat-4' },
+    { label: '3-Star Hits', value: all.filter(r => r.rating === 'Great').length, icon: '⭐', cls: 'stat-5' },
+    { label: 'Wishlist', value: all.filter(r => !isCooked(r)).length, icon: '📝', cls: 'stat-6' }
+  ];
+  document.getElementById('stats-rail').innerHTML = stats.map(s => `
+    <div class="stat ${s.cls}">
+      <div class="stat-icon">${s.icon}</div>
+      <div class="stat-value">${s.value}</div>
+      <div class="stat-label">${s.label}</div>
+    </div>
+  `).join('');
+}
+
+function renderTabCounts() {
+  document.getElementById('count-dish').textContent = state.recipes.filter(r => r.type === 'dish').length;
+  document.getElementById('count-cocktail').textContent = state.recipes.filter(r => r.type === 'cocktail').length;
+}
+
+function renderThumbnail(recipe, mode) {
+  const url = getThumbnailUrl(recipe, mode);
+  const heroClass = mode === 'detail' ? 'detail-hero' : 'card-thumb';
+  const placeholderClass = mode === 'detail' ? 'detail-hero-placeholder' : 'card-thumb-placeholder';
+  const colorClass = getPlaceholderColor(recipe);
+  const emoji = getPlaceholderEmoji(recipe);
+  const initial = getInitial(recipe.name);
+
+  if (url) {
+    return `
+      <div class="${heroClass}">
+        <img src="${escapeHtml(url)}" alt="${escapeHtml(recipe.name)}" loading="lazy"
+             onerror="this.onerror=null; this.style.display='none'; this.parentElement.classList.add('${placeholderClass}', '${colorClass}'); this.parentElement.innerHTML += '<div class=\\'placeholder-content\\'><div class=\\'placeholder-emoji\\'>${emoji}</div><div class=\\'placeholder-letter\\'>${initial}</div></div>';">
+      </div>
+    `;
+  }
+  return `
+    <div class="${heroClass} ${placeholderClass} ${colorClass}">
+      <div class="placeholder-content">
+        <div class="placeholder-emoji">${emoji}</div>
+        <div class="placeholder-letter">${initial}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderRatingBadge(recipe) {
+  if (recipe.rating && RATING_STARS[recipe.rating]) {
+    return `<div class="card-stars">${renderStars(recipe.rating)}</div>`;
+  }
+  return `<div class="card-stars card-stars-empty">New</div>`;
+}
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  const list = getFilteredRecipes();
+
+  if (list.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-emoji">🍽️</div>
+        <h3>Nothing on the menu</h3>
+        <p>Try adjusting your filters or add a new recipe to begin.</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = list.map(r => {
+    const cookedLabel = isCooked(r) ? (r.date_cooked || 'Cooked') : 'To Try';
+    const cookedClass = isCooked(r) ? 'cooked' : 'totry';
+
+    const meta = [];
+    meta.push(`<span class="meta-chip ${cookedClass}">${escapeHtml(cookedLabel)}</span>`);
+    if (r.difficulty) meta.push(`<span class="meta-chip difficulty">${escapeHtml(r.difficulty)}</span>`);
+    if (r.time) meta.push(`<span class="meta-chip time">⏱ ${escapeHtml(r.time)}</span>`);
+    if (r.make_again === 'YES') meta.push(`<span class="meta-chip again-yes">✓ Again</span>`);
+    if (r.make_again === 'MAYBE') meta.push(`<span class="meta-chip again-maybe">~ Maybe</span>`);
+    if (r.make_again === 'NO') meta.push(`<span class="meta-chip again-no">✗ Skip</span>`);
+
+    const tags = (r.tags || []).slice(0, 4).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+    const notesPreview = r.notes ? `<div class="card-notes">"${escapeHtml(r.notes.split('\n')[0])}"</div>` : '';
+
+    return `
+      <article class="card" data-id="${r.id}">
+        ${renderThumbnail(r, 'card')}
+        ${renderRatingBadge(r)}
+        <div class="card-body">
+          <h3 class="card-name">${escapeHtml(r.name)}</h3>
+          <div class="card-meta">${meta.join('')}</div>
+          ${notesPreview}
+          ${tags ? `<div class="card-tags">${tags}</div>` : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => openDetail(card.dataset.id));
+  });
+}
+
+function renderFooterStats() {
+  const cooked = state.recipes.filter(isCooked).length;
+  const total = state.recipes.length;
+  document.getElementById('footer-stats').textContent =
+    `${cooked} cooked · ${total - cooked} pending · last update ${todayISO()}`;
+}
+
+function openDetail(id) {
+  const r = state.recipes.find(x => x.id === id);
+  if (!r) return;
+
+  const cookedLabel = isCooked(r) ? (r.date_cooked || 'Yes') : 'Not yet';
+  const linksHtml = (r.links || []).filter(l => l.url || l.label).map(l => {
+    const url = l.url || '#';
+    return `<a class="detail-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">🔗 ${escapeHtml(l.label || l.url)}</a>`;
+  }).join('');
+
+  const tagsHtml = (r.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+
+  const meta = [
+    { label: 'Type', value: r.type === 'dish' ? '🍳 Dish' : '🍸 Cocktail' },
+    r.make_again && { label: 'Make Again?', value: r.make_again === 'YES' ? '✓ Yes' : (r.make_again === 'NO' ? '✗ No' : '~ Maybe') },
+    r.difficulty && { label: 'Difficulty', value: r.difficulty },
+    r.time && { label: 'Time', value: r.time },
+    { label: 'Cooked', value: cookedLabel }
+  ].filter(Boolean);
+
+  const metaHtml = meta.map(m => `
+    <div class="detail-meta-item">
+      <div class="detail-meta-label">${escapeHtml(m.label)}</div>
+      <div class="detail-meta-value">${escapeHtml(m.value)}</div>
+    </div>
+  `).join('');
+
+  const starsHtml = r.rating && RATING_STARS[r.rating] ? `
+    <div class="modal-stars-row">
+      <div class="modal-stars">${renderStars(r.rating)}</div>
+      <div class="modal-stars-label">${escapeHtml(r.rating)}</div>
+    </div>
+  ` : '';
+
+  document.getElementById('detail-content').innerHTML = `
+    <button class="modal-close" id="detail-close">✕</button>
+    ${renderThumbnail(r, 'detail')}
+    <div class="modal-padded">
+      <div class="modal-eyebrow">${r.type === 'dish' ? '🍳 A Dish' : '🍸 A Cocktail'}</div>
+      <h2 class="modal-title">${escapeHtml(r.name)}</h2>
+
+      ${starsHtml}
+
+      <div class="detail-meta-row">${metaHtml}</div>
+
+      ${tagsHtml ? `<div class="detail-section"><div class="detail-section-title">Tags</div><div class="detail-tags">${tagsHtml}</div></div>` : ''}
+
+      ${r.components ? `<div class="detail-section"><div class="detail-section-title">Components</div><div class="detail-text">${escapeHtml(r.components)}</div></div>` : ''}
+
+      ${r.instructions ? `<div class="detail-section"><div class="detail-section-title">Method</div><div class="detail-text">${escapeHtml(r.instructions)}</div></div>` : ''}
+
+      ${r.notes ? `<div class="detail-section"><div class="detail-section-title">Notes & Verdict</div><div class="detail-text">${escapeHtml(r.notes)}</div></div>` : ''}
+
+      ${linksHtml ? `<div class="detail-section"><div class="detail-section-title">Sources</div><div class="detail-links">${linksHtml}</div></div>` : ''}
+
+      <div class="detail-actions">
+        <button class="btn btn-delete" data-action="delete">Delete</button>
+        <button class="btn" style="margin-left:auto;" data-action="close">Close</button>
+        <button class="btn btn-primary" data-action="edit">Edit Recipe</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('detail-modal').classList.add('active');
+
+  document.getElementById('detail-close').onclick = closeDetail;
+  document.getElementById('detail-content').querySelectorAll('[data-action]').forEach(btn => {
+    btn.onclick = () => {
+      const action = btn.dataset.action;
+      if (action === 'close') closeDetail();
+      if (action === 'edit') { closeDetail(); openEdit(r.id); }
+      if (action === 'delete') {
+        if (confirm(`Delete "${r.name}"? Game over for this recipe.`)) {
+          state.recipes = state.recipes.filter(x => x.id !== r.id);
+          saveState();
+          render();
+          closeDetail();
+          showToast('Recipe deleted');
+        }
+      }
+    };
+  });
+}
+
+function closeDetail() { document.getElementById('detail-modal').classList.remove('active'); }
+
+function openEdit(id) {
+  state.editingId = id;
+  const form = document.getElementById('edit-form');
+  form.reset();
+
+  const eyebrow = document.getElementById('edit-eyebrow');
+  const title = document.getElementById('edit-title');
+  const deleteBtn = document.getElementById('btn-delete');
+
+  if (id) {
+    const r = state.recipes.find(x => x.id === id);
+    if (!r) return;
+    eyebrow.textContent = '★ Editing Recipe ★';
+    title.textContent = r.name;
+    deleteBtn.style.display = 'inline-flex';
+
+    form.elements.name.value = r.name || '';
+    form.elements.type.value = r.type || 'dish';
+    form.elements.date_cooked.value = r.date_cooked || '';
+    form.elements.rating.value = r.rating || '';
+    form.elements.make_again.value = r.make_again || '';
+    form.elements.difficulty.value = r.difficulty || '';
+    form.elements.time.value = r.time || '';
+    form.elements.tags.value = (r.tags || []).join(', ');
+    form.elements.link_url.value = (r.links && r.links[0] && r.links[0].url) || '';
+    form.elements.thumbnail_url.value = r.thumbnail_url || '';
+    form.elements.components.value = r.components || '';
+    form.elements.instructions.value = r.instructions || '';
+    form.elements.notes.value = r.notes || '';
+  } else {
+    eyebrow.textContent = '★ New Recipe ★';
+    title.textContent = 'Add a Recipe';
+    deleteBtn.style.display = 'none';
+    form.elements.type.value = state.activeTab;
+  }
+
+  document.getElementById('edit-modal').classList.add('active');
+  setTimeout(() => form.elements.name.focus(), 50);
+}
+
+function closeEdit() {
+  document.getElementById('edit-modal').classList.remove('active');
+  state.editingId = null;
+}
+
+function saveEdit(e) {
+  e.preventDefault();
+  const form = document.getElementById('edit-form');
+  const data = Object.fromEntries(new FormData(form));
+
+  const tags = data.tags ? data.tags.split(',').map(t => t.trim()).filter(Boolean) : [];
+  const links = data.link_url ? [{ label: data.link_url, url: data.link_url }] : [];
+
+  if (state.editingId) {
+    const r = state.recipes.find(x => x.id === state.editingId);
+    Object.assign(r, {
+      name: data.name.trim(),
+      type: data.type,
+      date_cooked: data.date_cooked,
+      rating: data.rating,
+      make_again: data.make_again,
+      difficulty: data.difficulty,
+      time: data.time.trim(),
+      thumbnail_url: data.thumbnail_url.trim(),
+      components: data.components.trim(),
+      instructions: data.instructions.trim(),
+      notes: data.notes.trim(),
+      tags,
+      links: links.length ? links : (r.links || []),
+      updated_at: todayISO()
+    });
+    showToast('Recipe updated!');
+  } else {
+    state.recipes.push({
+      id: uid(),
+      type: data.type,
+      name: data.name.trim(),
+      date_cooked: data.date_cooked,
+      rating: data.rating,
+      make_again: data.make_again,
+      difficulty: data.difficulty,
+      time: data.time.trim(),
+      thumbnail_url: data.thumbnail_url.trim(),
+      components: data.components.trim(),
+      instructions: data.instructions.trim(),
+      notes: data.notes.trim(),
+      tags,
+      links,
+      updated_at: todayISO()
+    });
+    showToast('Recipe added!');
+  }
+
+  saveState();
+  render();
+  closeEdit();
+}
+
+function exportAsFile() {
+  const data = JSON.stringify(state.recipes, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `koopas-kitchen-backup-${todayISO()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast(`Downloaded ${state.recipes.length} recipes`);
+}
+
+function copyExportToClipboard() {
+  const ta = document.getElementById('export-textarea');
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (e) { ok = false; }
+  // Modern fallback
+  if (!ok && navigator.clipboard) {
+    navigator.clipboard.writeText(ta.value).then(
+      () => showToast('Copied to clipboard'),
+      () => showToast('Copy failed — select and copy manually')
+    );
+    return;
+  }
+  showToast(ok ? 'Copied to clipboard' : 'Copy failed — select text manually');
+}
+
+// The Export button in the header now opens the Backup modal in Export mode
+function exportData() {
+  openBackupModal('export');
+}
+
+function importDataFromText(text, mode) {
+  try {
+    const imported = JSON.parse(text);
+    if (!Array.isArray(imported)) throw new Error('Not an array');
+
+    if (mode === 'merge') {
+      const existingIds = new Set(state.recipes.map(r => r.id));
+      const toAdd = imported.filter(r => !existingIds.has(r.id));
+      state.recipes = state.recipes.concat(toAdd);
+      showToast(toAdd.length > 0 ? `Merged ${toAdd.length} new recipes` : 'Nothing new to merge');
+    } else {
+      // 'replace' or default
+      state.recipes = imported;
+      showToast(`Loaded ${imported.length} recipes`);
+    }
+    saveState();
+    render();
+    return true;
+  } catch (err) {
+    alert('Could not parse that text. Make sure you pasted the full contents of a valid Koopa\'s Kitchen backup (starts with [ and ends with ]).');
+    return false;
+  }
+}
+
+function openBackupModal(mode) {
+  // mode: 'import' (default) or 'export'
+  setBackupMode(mode || 'import');
+  document.getElementById('import-modal').classList.add('active');
+}
+
+function closeImportModal() {
+  document.getElementById('import-modal').classList.remove('active');
+}
+
+function setBackupMode(mode) {
+  const isExport = mode === 'export';
+  document.getElementById('backup-title').textContent = isExport ? 'Export your recipes' : 'Restore from text';
+
+  document.getElementById('backup-import-view').style.display = isExport ? 'none' : 'block';
+  document.getElementById('backup-export-view').style.display = isExport ? 'block' : 'none';
+
+  document.querySelectorAll('.backup-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.mode === mode);
+  });
+
+  if (isExport) {
+    // Populate export textarea with current data
+    document.getElementById('export-textarea').value = JSON.stringify(state.recipes, null, 2);
+  } else {
+    // Reset import textarea
+    document.getElementById('import-textarea').value = '';
+    setTimeout(() => document.getElementById('import-textarea').focus(), 50);
+  }
+}
+
+// Backwards-compat alias used by the Import button
+function openImportModal() {
+  openBackupModal('import');
+}
+
+// ============== SYNC FROM SEED ==============
+function computeSyncDiff() {
+  const userById = new Map(state.recipes.map(r => [r.id, r]));
+  const newRecipes = [];
+  const updatedRecipes = [];
+
+  for (const seedRecipe of SEED_RECIPES) {
+    const userVersion = userById.get(seedRecipe.id);
+    if (!userVersion) {
+      newRecipes.push(seedRecipe);
+      continue;
+    }
+    // Check for link URL differences
+    const seedUrl = (seedRecipe.links && seedRecipe.links[0] && seedRecipe.links[0].url) || '';
+    const userUrl = (userVersion.links && userVersion.links[0] && userVersion.links[0].url) || '';
+    if (seedUrl && seedUrl !== userUrl) {
+      // Only flag if seed has a real video URL (watch/shorts) and user doesn't already have one
+      const seedHasVideo = !!extractYouTubeId(seedUrl);
+      const userHasVideo = !!extractYouTubeId(userUrl);
+      if (seedHasVideo && !userHasVideo) {
+        updatedRecipes.push({ user: userVersion, seed: seedRecipe });
+      }
+    }
+  }
+
+  return { newRecipes, updatedRecipes };
+}
+
+function openSyncModal() {
+  const { newRecipes, updatedRecipes } = computeSyncDiff();
+  const container = document.getElementById('sync-content');
+
+  if (newRecipes.length === 0 && updatedRecipes.length === 0) {
+    container.innerHTML = `<div class="sync-empty">✨ Your tracker is fully synced with the seed. Nothing to update.</div>`;
+    document.getElementById('btn-sync-apply').style.display = 'none';
+  } else {
+    document.getElementById('btn-sync-apply').style.display = 'inline-flex';
+    let html = '';
+
+    if (newRecipes.length > 0) {
+      html += `
+        <div class="sync-section">
+          <div>
+            <div class="sync-section-title add">＋ New Recipes (${newRecipes.length})
+              <button class="sync-toggle-all" data-target="new">Toggle all</button>
+            </div>
+          </div>
+          <div class="sync-list">
+            ${newRecipes.map(r => {
+              const thumbUrl = getThumbnailUrl(r, 'card');
+              const emoji = getPlaceholderEmoji(r);
+              const thumb = thumbUrl
+                ? `<div class="sync-item-thumb"><img src="${escapeHtml(thumbUrl)}" alt=""></div>`
+                : `<div class="sync-item-thumb">${emoji}</div>`;
+              return `
+                <label class="sync-item">
+                  <input type="checkbox" data-action="add" data-id="${r.id}" checked>
+                  ${thumb}
+                  <div class="sync-item-info">
+                    <div class="sync-item-name">${escapeHtml(r.name)}</div>
+                    <div class="sync-item-detail">${r.type === 'cocktail' ? '🍸 Cocktail' : '🍳 Dish'}${(r.tags || []).length ? ' · ' + escapeHtml((r.tags || []).join(', ')) : ''}</div>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    if (updatedRecipes.length > 0) {
+      html += `
+        <div class="sync-section">
+          <div>
+            <div class="sync-section-title update">↻ Link Refreshes (${updatedRecipes.length})
+              <button class="sync-toggle-all" data-target="update">Toggle all</button>
+            </div>
+          </div>
+          <div class="sync-list">
+            ${updatedRecipes.map(({ user, seed }) => {
+              const seedUrl = seed.links[0].url;
+              const thumbUrl = getThumbnailUrl(seed, 'card');
+              const thumb = thumbUrl
+                ? `<div class="sync-item-thumb"><img src="${escapeHtml(thumbUrl)}" alt=""></div>`
+                : `<div class="sync-item-thumb">🔗</div>`;
+              return `
+                <label class="sync-item">
+                  <input type="checkbox" data-action="update" data-id="${user.id}" checked>
+                  ${thumb}
+                  <div class="sync-item-info">
+                    <div class="sync-item-name">${escapeHtml(user.name)}</div>
+                    <div class="sync-item-detail">Direct video link → thumbnail</div>
+                  </div>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    container.innerHTML = html;
+
+    // Wire toggle-all buttons
+    container.querySelectorAll('.sync-toggle-all').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = btn.dataset.target === 'new' ? 'add' : 'update';
+        const checkboxes = container.querySelectorAll(`input[data-action="${target}"]`);
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+        checkboxes.forEach(cb => cb.checked = !allChecked);
+      });
+    });
+  }
+
+  document.getElementById('sync-modal').classList.add('active');
+}
+
+function closeSyncModal() {
+  document.getElementById('sync-modal').classList.remove('active');
+}
+
+function applySync() {
+  const container = document.getElementById('sync-content');
+  const seedById = new Map(SEED_RECIPES.map(r => [r.id, r]));
+  let added = 0;
+  let updated = 0;
+
+  // Process additions
+  container.querySelectorAll('input[data-action="add"]:checked').forEach(cb => {
+    const seedRecipe = seedById.get(cb.dataset.id);
+    if (seedRecipe && !state.recipes.some(r => r.id === seedRecipe.id)) {
+      state.recipes.push({ ...seedRecipe, updated_at: todayISO() });
+      added++;
+    }
+  });
+
+  // Process link updates
+  container.querySelectorAll('input[data-action="update"]:checked').forEach(cb => {
+    const userRecipe = state.recipes.find(r => r.id === cb.dataset.id);
+    const seedRecipe = seedById.get(cb.dataset.id);
+    if (userRecipe && seedRecipe && seedRecipe.links && seedRecipe.links[0]) {
+      // Only update the link, preserve everything else the user has set
+      userRecipe.links = JSON.parse(JSON.stringify(seedRecipe.links));
+      userRecipe.updated_at = todayISO();
+      updated++;
+    }
+  });
+
+  saveState();
+  render();
+  closeSyncModal();
+
+  const parts = [];
+  if (added > 0) parts.push(`added ${added}`);
+  if (updated > 0) parts.push(`refreshed ${updated}`);
+  showToast(parts.length ? `Synced! ${parts.join(', ')}` : 'Nothing to apply');
+}
+
+function init() {
+  loadState();
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => { state.activeTab = tab.dataset.tab; render(); });
+  });
+
+  document.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      state.filters[pill.dataset.filter] = pill.dataset.value;
+      render();
+    });
+  });
+
+  document.getElementById('search').addEventListener('input', (e) => {
+    state.search = e.target.value; render();
+  });
+
+  document.getElementById('sort').addEventListener('change', (e) => {
+    state.sort = e.target.value; render();
+  });
+
+  document.getElementById('btn-add').addEventListener('click', () => openEdit(null));
+  document.getElementById('edit-close').addEventListener('click', closeEdit);
+  document.getElementById('btn-cancel').addEventListener('click', closeEdit);
+  document.getElementById('edit-form').addEventListener('submit', saveEdit);
+
+  document.getElementById('btn-delete').addEventListener('click', () => {
+    if (!state.editingId) return;
+    const r = state.recipes.find(x => x.id === state.editingId);
+    if (r && confirm(`Delete "${r.name}"?`)) {
+      state.recipes = state.recipes.filter(x => x.id !== state.editingId);
+      saveState();
+      render();
+      closeEdit();
+      showToast('Recipe deleted');
+    }
+  });
+
+  document.getElementById('btn-export').addEventListener('click', exportData);
+  document.getElementById('btn-sync').addEventListener('click', openSyncModal);
+  document.getElementById('sync-close').addEventListener('click', closeSyncModal);
+  document.getElementById('btn-sync-cancel').addEventListener('click', closeSyncModal);
+  document.getElementById('btn-sync-apply').addEventListener('click', applySync);
+  document.getElementById('sync-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'sync-modal') closeSyncModal();
+  });
+  document.getElementById('btn-import').addEventListener('click', openImportModal);
+  document.getElementById('import-close').addEventListener('click', closeImportModal);
+  document.getElementById('btn-import-cancel').addEventListener('click', closeImportModal);
+  document.getElementById('btn-import-load').addEventListener('click', () => {
+    const text = document.getElementById('import-textarea').value.trim();
+    if (!text) { alert('Please paste your backup JSON into the box first.'); return; }
+    const modeEl = document.querySelector('input[name="import-mode"]:checked');
+    const mode = modeEl ? modeEl.value : 'replace';
+    if (importDataFromText(text, mode)) closeImportModal();
+  });
+
+  // Backup tabs (Restore / Export switching inside the modal)
+  document.querySelectorAll('.backup-tab').forEach(tab => {
+    tab.addEventListener('click', () => setBackupMode(tab.dataset.mode));
+  });
+
+  // Export view buttons
+  document.getElementById('btn-export-download').addEventListener('click', exportAsFile);
+  document.getElementById('btn-export-copy').addEventListener('click', copyExportToClipboard);
+  document.getElementById('import-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'import-modal') closeImportModal();
+  });
+
+  document.getElementById('edit-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'edit-modal') closeEdit();
+  });
+  document.getElementById('detail-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'detail-modal') closeDetail();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeEdit(); closeDetail(); closeSyncModal(); closeImportModal(); }
+  });
+
+  render();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
